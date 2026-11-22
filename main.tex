@@ -1087,6 +1087,7 @@ $$Z_{TE_{10}} = \frac{\omega \mu}{\beta_{TE_{10}}} = \frac{\sqrt{\mu / \varepsil
 
 \end{comment}
 
+\begin{comment}
 \break
 \refstepcounter{part}              % passe à la partie suivante
 \part*{Dispositifs}                  % titre non numéroté
@@ -1380,7 +1381,7 @@ $$\phi_0 = \frac{kT}{q} \ln\left(\frac{N_A N_D}{n_i^2}\right)\quad ; \quad l_{po
 
 \begin{center} \includegraphics[scale=0.35]{images/champ-na-nd.png} \end{center}
 $$E_{\text{max}} = E(0) = -\sqrt{\frac{2q}{\epsilon_s} \frac{\phi_0 N_A N_D}{N_A + N_D}} = -\frac{2\phi_0}{l_{po} + l_{no}}$$
-
+\end{comment}
 
 \break
 \refstepcounter{part}              % passe à la partie suivante
@@ -1485,11 +1486,11 @@ Dans un semi-conducteur dopé, à température "normale" et pour des concentrati
 $$R = rnp$$
 avec $r$ une constante qui dépend du matériau
 
-A l'équilibre, le taux de génération est égale au taux de recombinaison
+\textbf{A l'équilibre} (on parle donc de $n_0$ et $p_0$), le taux de génération est égale au taux de recombinaison
 $$G = G_i = R_i = r n_i p_i = r n_i^2$$
 
 En égalant les taux de recombinaison et de génération pour un semi-conducteur dopé, on obtient
-$$\boxed{pn = n_i^2}$$
+$$\boxed{p_0n_0 = n_i^2}$$
 
 ($n_i$ augmente avec la température et diminue avec le band-gap)
 
@@ -1526,5 +1527,66 @@ Quand un électron se recombine, il perd un "quantum" d'énergie $E = hf$, où $
 
 C'est comme ca que les LEDs fonctionnent.
 
+\subsection{Variations de la concentration}
+
+\subsubsection{Potentiel et niveau de Fermi}
+
+\begin{itemize}
+        \item $E_F$ : Niveau de Fermi
+        
+        Niveau d'énergie pour lequel la probabilité qu'un état soit occupé par un électron vaut exactement $1/2$ (si l'état était permis)
+
+        \item $E_i$ : Niveau intrinsèque
+        
+        Niveau de Fermi dans un semi-conducteur non dopé à l'équilibre. $E_i \approx E_g/2$
+
+        \item $\phi_F$ : Potentiel de Fermi
+        
+        Écart de potentiel entre $E_F$ et $E_i$
+\end{itemize}
+
+Dans le cas d'un dopage non nul :
+$$n_0 = n_i \exp\left(\frac{\phi_F}{\phi_T}\right) \qquad ; \qquad p_0 = n_i \exp\left(\frac{-\phi_F}{\phi_T}\right)$$
+$$\phi_{FN} = \phi_T \ln\left(\frac{N_D}{n_i}\right) \qquad ; \qquad \phi_{FP} = -\phi_T \ln\left(\frac{N_A}{n_i}\right)$$
+
+\begin{center} \includegraphics[scale=0.3]{images/fermi-intr.png} \end{center}
+\begin{center} \includegraphics[scale=0.3]{images/fermi-n.png} \end{center}
+\begin{center} \includegraphics[scale=0.3]{images/fermi-p.png} \end{center}
+
+\subsubsection{Effet du potentiel}
+
+\begin{itemize}
+        \item \textbf{Sur les électrons}
+        
+        L'application d'un potentiel $V_n$ positif augmentera la concentration locale d'électrons libres
+
+        $$n = n_0 \exp\left(\frac{V_n}{\phi_T}\right) \quad \Rightarrow \quad n = n_i \exp\left(\frac{\phi_{FN} + V_n}{\phi_T}\right)$$
+        ($\phi_{FN} + V_n$ est le pseudo-potentiel de Fermi)
+
+        \item \textbf{Sur les trous}
+        
+        L'application d'un potentiel $V_p$ positif diminuera la concentration locale de trous libres
+
+        $$p = p_0 \exp\left(\frac{-V_p}{\phi_T}\right) \quad \Rightarrow \quad p = n_i \exp\left(\frac{-(\phi_{FP} + V_p)}{\phi_T}\right)$$
+        ($\phi_{FP} + V_p$ est le pseudo-potentiel de Fermi)
+\end{itemize}
+
+
+\subsection{Charge et champ électrique}
+
+\subsubsection{Équation de Poisson}
+
+Dans un semiconducteur, la charge locale ou charge d'espace $\phi(x)$ est la différence entre les contributions des trous et des électrons en excès par rapport à l'équilibre
+
+$$\rho(x) = q[p(x) - n(x) - N_A + N_D]$$
+
+L'équation de Poisson permet de calculer le potentiel $\phi$ en fonction de la charge électrique
+
+$$\boxed{\frac{d^2 \phi(x)}{dx^2} = -\frac{\rho(x)}{e_s}}$$
+où $\epsilon_s$ est la permittivité diélectrique du matériau ($1 pF/cm$ pour le silicium)
+
+$$E(x) = -\frac{d\phi(x)}{dx} = \frac{1}{\epsilon_s} \int^x \rho(x) \: dx$$
+
+La charge locale, le champ et le potentiel peuvent varier dans un semiconducteur tout en maintenant une charge globale nulle si le champ reste constant aux interfaces.
 
 \end{document}
