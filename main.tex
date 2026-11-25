@@ -1589,4 +1589,77 @@ $$E(x) = -\frac{d\phi(x)}{dx} = \frac{1}{\epsilon_s} \int^x \rho(x) \: dx$$
 
 La charge locale, le champ et le potentiel peuvent varier dans un semiconducteur tout en maintenant une charge globale nulle si le champ reste constant aux interfaces.
 
+
+\subsection{Concentration et diffusion}
+
+Si la concentration en dopage n'est pas uniforme, il y aura un déplacement de charge par \textbf{diffusion}. S'il existe une concentration non-uniforme d'électrons et de trous qui se meuvent aléatoirement, il y aura aussi diffusion.
+
+$$J_{n,\text{diffusion}} = -q D_n \left(-\frac{dn}{dx}\right) = qD_n \frac{dn}{dx}$$
+où $D_n$ est la constante de diffusion des électrons ($m^2/s$)
+$$J_{p,\text{diffusion}} = -q D_p \frac{dp}{dx}$$
+où $D_p$ est la constante de diffusion des trous ($m^2/s$)
+
+\medskip
+
+Ces phénomènes sont reliés par la relation d'Einstein :
+$$\frac{\mu_n}{D_n} = \frac{\mu_p}{D_p} = \frac{q}{kT} = \frac{1}{\phi_T}$$
+
+\subsubsection{Temps de vie et longueur de diffusion}
+
+En s'écartant d'un point où la concentration de porteurs est en excès, la concentration revient vers l'équilibre en suivant un profil à décroissance exponentielle :
+$$n'(x) = n_0 \exp\left(-\frac{x}{L_n}\right) \qquad \text{avec} \quad L_n = \sqrt{D_n \tau_n}$$
+\begin{center} \includegraphics[scale=0.35]{images/longueur-diffusion.png} \end{center}
+
+Supposer la recombinaison négligeable revient à poser le temps de vie infini.
+
+
+\subsection{Courant total}
+
+\subsubsection{Forces et courant}
+
+On a des forces de dérive dues au potentiel appliqué, qui impososent un déplacement dans le sens du champ :
+$$J_{n,\text{dérive}}(x) = -q\mu_n\left[n(x)\frac{dV(x)}{dx}\right]$$
+On trouve donc les équations de dérive-diffusion :
+$$J_n(x) = -q\mu_n\left[n(x)\frac{dV(x)}{dx} - \phi_T\frac{dn(x)}{dx}\right]$$
+$$J_p(x) = q\mu_p\left[-p(x)\frac{dV(x)}{dx} - \phi_T\frac{dp(x)}{dx}\right]$$
+Le courant total au travers d'une surface $A$ vaut :
+$$I(x) = A[J_n(x) + J_p(x)]$$
+
+($\mu_n \approx 3 \mu_p$ et les mobilités diminue quand le dopage augmente)
+
+\subsubsection{Équation de continuité}
+
+Si on prends en compte le résultat des phénomènes de génération et de recombinaison. En chaque point, le nombre de porteurs consommés par recombinaison (ou produits par génération) est proportionnel à l'excès de porteurs et inversément proportionnel à leur temps de vie $\tau$. On obtient
+$$\frac{dJ_n(x)}{dx} = q\underbrace{\frac{n'(x)}{\tau_n}}_{U_n} \qquad ; \qquad \frac{dJ_p(x)}{dx} = -q\underbrace{\frac{p'(x)}{\tau_p}}_{U_p}$$
+
+S'il n'y a ni recombinaison (temps de vie infini), ni génération (pas de lumière par exemple), on peut poser
+$$\frac{dJ(x)}{dx} = 0$$
+
+Si on tient compte du temps et des termes $G_n$ et $G_p$ de génération due à des stimuli extérieurs (lumière, radiations, $\dots$), on trouve
+$$\frac{\partial n}{\partial t} = \frac{1}{q}\frac{dJ_n}{dx} + G_n - U_n$$
+$$\frac{\partial p}{\partial t} = -\frac{1}{q}\frac{dJ_p}{dx} + G_p - U_p$$
+
+\subsection{Effet Hall}
+
+En appliquant un champ magnétique perpendiculaire à la direction du courant, on constate l'apparition d'une force électromotrice dans la direction normale au champ magnétique et au courant électrique.
+
+\begin{center} \includegraphics[scale=0.3]{images/hall.png} \end{center}
+
+La densité de courant $J_n$ dans la direction longitudinale est donnée par
+$$J_n = q n \mu_n E_L = -qnv_{d,n}$$
+
+$n$ étant la concentration de porteurs libres
+
+Chaque électron est soumis à la force de Lorentz $-q(v_{d,n}\wedge B)$. Ceci provoque une redistributions des électrons dans cette direction, et la création d'un champ magnétique transversal $E_T$. Puisque le courant d'électrons dans cette direction est nulle, le champ transversal compense exactement l'action du champ magnétique.
+$$E_T = B\wedge v_{d,n} = -\frac{1}{qn} (B\wedge J_n) = -\mu_n (B\wedge E_L)$$
+
+Pour un échantillon de largeur $l$ dans la direction transversale, on mesure une tension de Hall
+$$V_H = I\cdot E_T$$
+
+
+\break
+\section{Jonction PN}
+
+
+
 \end{document}
