@@ -1469,7 +1469,7 @@ Toutes les formes d'énergie de l'électron seront exprimées en potentiel élec
 \medskip
 
 On définit le potentiel thermique :
-$$\phi_T = \frac{kT}{q} = 0.026\frac{T}{300}$$
+$$\boxed{\phi_T = \frac{kT}{q} = 0.026\frac{T}{300}}$$
 L'énergie nécessaire pour la génération d'un électron de conduction est
 $$E_g = q V_g$$
 avec $V_g$ le gap d'énergie caractéristique du matériau
@@ -1659,6 +1659,107 @@ $$V_H = I\cdot E_T$$
 
 \break
 \section{Jonction PN}
+
+En appliquant une tension continue $V$ aux bornes du dispositif, on obtient une caractéristique courant-tension non linéaire, celle d'une diode.
+
+$$I = I_S \left(e^{qV/kT} -1\right)$$
+
+Le plan de séparation des deux régions $P$ et $N$ s'appelle "jonction métallurgique"
+
+Les concentrations de donneurs $N_D(x)$ et d'accepteurs $N_A(x)$ varient d'un point à l'autre du semiconducteur. Les caractéristiques électriques dépendent du profil de dopage net :
+$$N(x) = N_D(x) - N_A(x)$$
+On limite notre étude au cas d'un dopage abrupt (passe de $-N_A$ à $N_D$ en $0$)
+
+On se base sur deux hypothèses :
+\begin{itemize}
+        \item Toutes les impuretés sont ionisées ($N_{D^+} = N_D$ et $N_{A^-} = N_A$)
+        \item Les semiconducteurs sont non-dégénérés, la fonction de distribution de Maxwell-Boltzmann (approximation de Fermi-Dirac) s'applique :
+        $$f_{MB}(E) = \exp\left(-\frac{E-E_F}{k_BT}\right)$$
+\end{itemize}
+
+\subsection{Potentiel de contact}
+
+A l'équilibre, un cristal homogène ou inhomogène est caractérisé par un niveau de Fermi constant.
+
+Puisque le niveau de Fermi est différent dans les deux régions ($E_{Fp} \neq E_{Fn}$), lorsqu'on les met ensemble, il y a formation d'un potentiel de contact
+$$E_{Fn} - E_{Fp} = q\phi_0$$
+On a une courbure des bandes d'énergie.
+\begin{center} \includegraphics[scale=0.3]{images/courbure-energie.png} \end{center}
+
+Les concentrations d'équilibre d'électrons et de trous d'un semiconducteur homogène sont
+$$n_0 = n_i e^{(E_F - E_i)/kT} \qquad ; \qquad p_0 = n_i e^{(E_i - E_F)/kT}$$
+
+En développant pour la région $N$ de dopage $N_D$ et pour la région $P$ de dopage $N_A$, on obtient
+$$\phi_0 = \phi_T \ln\left(\frac{N_AN_D}{n_i^2}\right)$$
+En général le potentiel de contact est de l'ordre de $600$ à $900 \: mV$ pour le Silicium
+
+\subsubsection{Origine physique du potentiel de contact}
+
+La formation du contact entraîne le diffusion d'électrons (de trous) de la région N (P) vers la région P (N). Une zone dépeuplée d'électrons (de trous) se forme dans la région N (P) près de la jonction métallurgique, car la charge des ions positifs (négatifs) fixes des donneurs (accepteurs) n'est plus localement compensée par des porteurs libres.
+
+Il y a formation d'un champ électrique $E$ dans la région perturbée, dont la valeur est liée à la charge d'espace locale par l'éaquation de Poisson
+
+$$\frac{d^2 \phi}{dx^2} = -\frac{dE}{dx} = -\frac{q}{\epsilon_s}[p_0(x) - n_0(x) + N_D - N_A]$$
+où le potentiel $\phi$ est défini par $\phi(x) = \frac{E_F - E_i}{q}$
+
+Le champ $E$ exerce une force sur les porteurs libres qui s'oppose au phénomène de diffusion provenant des gradients de porteurs.
+
+\medskip
+
+Le calcul de la \textbf{distribution} $\phi(x)$ du potentiel interne se fait à partir de l'équation de Poisson, en tenant compte des expressions d'équilibre pour les porteurs libres :
+$$n_0 = n_i e^{(E_F - E_{io})/kT} e^{q\phi(x)/kT} \qquad ; \qquad p_0 = n_i e^{(E_{io} - E_F)/kT} e^{-q\phi(x)/kT}$$
+$E_{io}$ est le niveau d'énergie intrinsèque au point $x$ particulier où $\phi = 0$
+
+Si on choisit la référence du potentiel au point où $n_0 = p_0 = n_i$, on obtient plus simplement
+$$n_0(x) = n_i e^{q\phi(x)/kT} \qquad ; \qquad p_0(x) = n_i e^{-q\phi(x)/kT}$$
+
+Si le profil de dopage n'est pas abrupte, on défini $\phi_0$ comme la différence de potentiel entre "loin" dans la région N et "loin" dans la région P
+
+\begin{center} \includegraphics[scale=0.3]{images/pot-cont.png} \end{center}
+(Résultats obtenus en résolvant numériquement Poisson)
+
+
+\subsection{Jonction PN abrupte à l'équilibre}
+
+La résolution de l'équation de Poisson n'est possible analytiquement qu'en utilisant des hypothèses simplificatrices :
+$$\rho(x) = \begin{cases}
+        0 \qquad &\text{pour} \quad -\infty < x < -l_{po} \quad \text{zone quasi-neutre}\\
+        -qN_A \qquad &\text{pour} \quad -l_{po} < x < 0 \qquad \text{zone de déplétion}\\
+        +qN_D \qquad &\text{pour} \quad 0 < x < l_{no} \qquad\quad\;\: \text{zone de déplétion}\\
+        0 \qquad &\text{pour} \quad l_{no} < x < \infty \qquad\quad\: \text{zone quasi-neutre}
+\end{cases}$$
+De plus $E(x)$ est nul dans les zones quasi-neutres.
+
+\medskip
+
+En intégrant deux fois, on trouve
+$$\phi(x) = \begin{cases}
+        \phi_{po} \qquad &\text{pour} \quad -\infty < x < -l_{po}\\
+        \phi_{po} + (qN_A/2\epsilon_s)(x + l_{po})^2 \qquad &\text{pour} \quad -l_{po} < x < 0\\
+        \phi_{no} - (qN_D/2\epsilon_s)(x - l_{no})^2 \qquad &\text{pour} \quad 0 < x < l_{no}\\
+        \phi_{no} \qquad &\text{pour} \quad l_{no} < x < \infty
+\end{cases}$$
+
+\begin{center} \includegraphics[scale=0.25]{images/poisson-ana.png} \end{center}
+
+La continuité du champ et du potentiel électrostatique est assurée aux points $-l_{po}$ et $l_{no}$, dont on ne connait pas encore la valeur. En imposant la condition de continuité du champ et du potentiel à la jonction matallurgique $x=0$, on obtiet
+$$N_A l_{po} = N_D l_{no}$$
+$$\frac{q}{2\epsilon_s}\left(N_A l_{po}^2 + N_Dl_{no}^2\right) = \phi_{no} - \phi_{po} = \phi_0$$
+On trouve donc
+$$l_{po} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_D}{N_A(N_A + N_D)}} \qquad ; \qquad l_{no} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_A}{N_D(N_A + N_D)}}$$
+$$l_{po} + l_{no} = \sqrt{\frac{2\epsilon_s}{q}\frac{\phi_0(N_A + N_D)}{N_AN_D}}$$
+
+$$E_{\text{max}} = E(0) = -\sqrt{\frac{2q}{\epsilon_s} \frac{\phi_o N_A N_D}{N_A + N_D}} = -\frac{2\phi_o}{l_{po} + l_{no}}$$
+
+En pratique les jonctions PN présentent souvent une nette asymétrie de dopage. Si $N_A >> N_D$, on parle d'une jonction $P+N$ et les relations se simplifient :
+\begin{align*}
+l_{po} &= \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_D}{N_A^2}} \ll l_{no} \\
+l_{no} &= \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o}{N_D}} \\
+l_{po} + l_{no} &\approx \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o}{N_D}} = l_{no} \\
+E_{max} &= E(0) = -\sqrt{\frac{2q}{\varepsilon_s} \phi_o N_D} = -\frac{2\phi_o}{l_{no}}
+\end{align*}
+
+
 
 
 
