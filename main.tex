@@ -1377,10 +1377,10 @@ On fait l'approximation $\boxed{\rho(x) \approx q\cdot N_D = \text{constante}} \
 
 Potentiel en fonction de $N_A$ et $N_D$ :
 \begin{center} \includegraphics[scale=0.4]{images/pot-na-nd.png} \end{center}
-$$\phi_0 = \frac{kT}{q} \ln\left(\frac{N_A N_D}{n_i^2}\right)\quad ; \quad l_{po} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0 N_D}{N_A(N_A + N_D)}}\quad ; \quad l_{no} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0 N_A}{N_D(N_A + N_D)}}$$
+$$\phi_0 = \frac{kT}{q} \ln\left(\frac{N_A N_D}{n_i^2}\right)\quad ; \quad l_{p0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0 N_D}{N_A(N_A + N_D)}}\quad ; \quad l_{n0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0 N_A}{N_D(N_A + N_D)}}$$
 
 \begin{center} \includegraphics[scale=0.35]{images/champ-na-nd.png} \end{center}
-$$E_{\text{max}} = E(0) = -\sqrt{\frac{2q}{\epsilon_s} \frac{\phi_0 N_A N_D}{N_A + N_D}} = -\frac{2\phi_0}{l_{po} + l_{no}}$$
+$$E_{\text{max}} = E(0) = -\sqrt{\frac{2q}{\epsilon_s} \frac{\phi_0 N_A N_D}{N_A + N_D}} = -\frac{2\phi_0}{l_{p0} + l_{n0}}$$
 \end{comment}
 
 \break
@@ -1660,6 +1660,8 @@ $$V_H = I\cdot E_T$$
 \break
 \section{Jonction PN}
 
+\begin{center} \includegraphics[scale=0.3]{images/jonctionPN.png} \end{center}
+
 En appliquant une tension continue $V$ aux bornes du dispositif, on obtient une caractéristique courant-tension non linéaire, celle d'une diode.
 
 $$I = I_S \left(e^{qV/kT} -1\right)$$
@@ -1723,44 +1725,114 @@ Si le profil de dopage n'est pas abrupte, on défini $\phi_0$ comme la différen
 
 La résolution de l'équation de Poisson n'est possible analytiquement qu'en utilisant des hypothèses simplificatrices :
 $$\rho(x) = \begin{cases}
-        0 \qquad &\text{pour} \quad -\infty < x < -l_{po} \quad \text{zone quasi-neutre}\\
-        -qN_A \qquad &\text{pour} \quad -l_{po} < x < 0 \qquad \text{zone de déplétion}\\
-        +qN_D \qquad &\text{pour} \quad 0 < x < l_{no} \qquad\quad\;\: \text{zone de déplétion}\\
-        0 \qquad &\text{pour} \quad l_{no} < x < \infty \qquad\quad\: \text{zone quasi-neutre}
+        0 \qquad &\text{pour} \quad -\infty < x < -l_{p0} \quad \text{zone quasi-neutre}\\
+        -qN_A \qquad &\text{pour} \quad -l_{p0} < x < 0 \qquad \text{zone de déplétion}\\
+        +qN_D \qquad &\text{pour} \quad 0 < x < l_{n0} \qquad\quad\;\: \text{zone de déplétion}\\
+        0 \qquad &\text{pour} \quad l_{n0} < x < \infty \qquad\quad\: \text{zone quasi-neutre}
 \end{cases}$$
 De plus $E(x)$ est nul dans les zones quasi-neutres.
 
 \medskip
 
 En intégrant deux fois, on trouve
+$$d\phi/dx = \begin{cases}
+        0 \qquad &\text{pour} \quad -\infty < x < -l_{p0}\\
+        + (qN_A/\epsilon_s)(x + l_{p0}) \qquad &\text{pour} \quad -l_{p0} < x < 0\\
+        - (qN_D/\epsilon_s)(x - l_{n0}) \qquad &\text{pour} \quad 0 < x < l_{n0}\\
+        0 \qquad &\text{pour} \quad l_{n0} < x < \infty
+\end{cases}$$
 $$\phi(x) = \begin{cases}
-        \phi_{po} \qquad &\text{pour} \quad -\infty < x < -l_{po}\\
-        \phi_{po} + (qN_A/2\epsilon_s)(x + l_{po})^2 \qquad &\text{pour} \quad -l_{po} < x < 0\\
-        \phi_{no} - (qN_D/2\epsilon_s)(x - l_{no})^2 \qquad &\text{pour} \quad 0 < x < l_{no}\\
-        \phi_{no} \qquad &\text{pour} \quad l_{no} < x < \infty
+        \phi_{p0} \qquad &\text{pour} \quad -\infty < x < -l_{p0}\\
+        \phi_{p0} + (qN_A/2\epsilon_s)(x + l_{p0})^2 \qquad &\text{pour} \quad -l_{p0} < x < 0\\
+        \phi_{n0} - (qN_D/2\epsilon_s)(x - l_{n0})^2 \qquad &\text{pour} \quad 0 < x < l_{n0}\\
+        \phi_{n0} \qquad &\text{pour} \quad l_{n0} < x < \infty
 \end{cases}$$
 
 \begin{center} \includegraphics[scale=0.25]{images/poisson-ana.png} \end{center}
 
-La continuité du champ et du potentiel électrostatique est assurée aux points $-l_{po}$ et $l_{no}$, dont on ne connait pas encore la valeur. En imposant la condition de continuité du champ et du potentiel à la jonction matallurgique $x=0$, on obtiet
-$$N_A l_{po} = N_D l_{no}$$
-$$\frac{q}{2\epsilon_s}\left(N_A l_{po}^2 + N_Dl_{no}^2\right) = \phi_{no} - \phi_{po} = \phi_0$$
+La continuité du champ et du potentiel électrostatique est assurée aux points $-l_{p0}$ et $l_{n0}$, dont on ne connait pas encore la valeur. En imposant la condition de continuité du champ et du potentiel à la jonction matallurgique $x=0$, on obtiet
+$$N_A l_{p0} = N_D l_{n0}$$
+$$\frac{q}{2\epsilon_s}\left(N_A l_{p0}^2 + N_Dl_{n0}^2\right) = \phi_{n0} - \phi_{p0} = \phi_0$$
 On trouve donc
-$$l_{po} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_D}{N_A(N_A + N_D)}} \qquad ; \qquad l_{no} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_A}{N_D(N_A + N_D)}}$$
-$$l_{po} + l_{no} = \sqrt{\frac{2\epsilon_s}{q}\frac{\phi_0(N_A + N_D)}{N_AN_D}}$$
+$$l_{p0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_D}{N_A(N_A + N_D)}} \qquad ; \qquad l_{n0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_A}{N_D(N_A + N_D)}}$$
+$$l_{p0} + l_{n0} = \sqrt{\frac{2\epsilon_s}{q}\frac{\phi_0(N_A + N_D)}{N_AN_D}}$$
 
-$$E_{\text{max}} = E(0) = -\sqrt{\frac{2q}{\epsilon_s} \frac{\phi_o N_A N_D}{N_A + N_D}} = -\frac{2\phi_o}{l_{po} + l_{no}}$$
+$$E_{\text{max}} = E(0) = -\sqrt{\frac{2q}{\epsilon_s} \frac{\phi_o N_A N_D}{N_A + N_D}} = -\frac{2\phi_o}{l_{p0} + l_{n0}}$$
 
 En pratique les jonctions PN présentent souvent une nette asymétrie de dopage. Si $N_A >> N_D$, on parle d'une jonction $P+N$ et les relations se simplifient :
-\begin{align*}
-l_{po} &= \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_D}{N_A^2}} \ll l_{no} \\
-l_{no} &= \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o}{N_D}} \\
-l_{po} + l_{no} &\approx \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o}{N_D}} = l_{no} \\
-E_{max} &= E(0) = -\sqrt{\frac{2q}{\varepsilon_s} \phi_o N_D} = -\frac{2\phi_o}{l_{no}}
-\end{align*}
+$$l_{p0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_D}{N_A^2}} \ll l_{n0} \qquad ; \qquad l_{n0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o}{N_D}}$$
+$$l_{p0} + l_{n0} \approx \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o}{N_D}} = l_{n0}$$
+$$E_{max} = E(0) = -\sqrt{\frac{2q}{\varepsilon_s} \phi_o N_D} = -\frac{2\phi_o}{l_{n0}}$$
 
 
+\subsection{Jonction PN abrupte polarisée par une tension continue}
 
+L'application d'une tension $V$ positive réduit la barrière de potentiel entre la région P et la région N, et réduit l'intensité du champ électrique dans la zone de transition. L'équilibre est rompu en faveur de la diffusion des porteurs libres, un flux de diffusion d'électrons apparaît dirigé de la région N vers la région P.
+
+Lorsque la tension est négative, l'intensité du champ électrique dans la zone de transition est augmentée, ce qui a pour effet de bloquer les courants de diffusion et d'accentuer les courants de dérive. On obtient ainsi un flux d'électrons de la région P vers la région N, mais ce courant est faible car les électrons libres sont les porteurs minoritaires de la région P.
+
+\begin{center} \includegraphics[scale=0.3]{images/diode-tension.png} \end{center}
+(Résultats numériques)
+
+\subsubsection{Modèle pour la répartition du potentiel}
+
+On constate qu'on a toujours deux zones quasi-neutres et une zone de dépletion. On ajoute aux hypothèses précédentes le fait que la tension appliquée $V$ apparaît entièrement aux limites de la zone de déplétion.
+
+En intégrant l'équation de Poisson, on obtient le même résultat qu'à l'équilibre, mais la tension $V$ vient s'ajouter à $\phi_0$ :
+
+$$l_p = \sqrt{\frac{2\epsilon_s}{q} (\phi_0 - V)\frac{N_D}{N_A(N_A + N_D)}} \qquad ; \qquad l_n = \sqrt{\frac{2\epsilon_s}{q} (\phi_0 - V)\frac{N_A}{N_D(N_A + N_D)}}$$
+$$l_p + l_n = \sqrt{\frac{2\epsilon_s}{q}(\phi_0 - V) \frac{N_A + N_D}{N_AN_D}}$$
+$$E_{max} = E(0) = -\sqrt{\frac{2q}{\epsilon_s}(\phi_0 - V)\frac{N_AN_D}{N_A + N_D}}$$
+
+\subsubsection{Hypothèses simplificatrices pour le calcul du courant}
+
+Pour calculer le courant, on va choisir un point $x$ en dehors de la zone de transition. Malheureusement le calcul direct de la densité de courant des porteurs majoritaires risque d'être fort imprécis à cause de l'hypothèse précédente (reprise ci dessous en numéro 2) car on a un terme $E(x)$ qui est considéré comme nul.
+
+On va donc calculer avec les porteurs minoritaires :
+\begin{itemize}
+        \item $V>0$ : Une "injection" de porteurs minoritaires $p_n(x)$ et $n_p(x)$ respectivement dans les régions quasi-neutres N et P
+        \item $V<0$ : Une "extraction" de porteurs minoritaires $p_n(x)$ et $n_p(x)$ respectivement dans les régions N et P, vers la zone de transition
+\end{itemize}
+
+Les répartitions $p_n(x)$ et $n_p(x)$ dépendent de $V$ et de la durée de vie des porteurs.
+
+\textbf{Hypothèses} :
+
+\begin{enumerate}
+        \item \textbf{On considère trois zones : quasi-neutre P, déplétion, quasi-neutre N} (hypothèse déjà utilisée précédemment)
+        \item \textbf{La tension appiquée $V$ apparaît entièrement aux limites de la zone de déplétion $\rightarrow$ champ électrique considéré nul dans les zones quasi-neutres} (hypothèse déjà utilisée précédemment)
+        \item \textbf{On suppose que l'injection dans les régions quasi-neutres est faible}
+        
+        Pour une tension $V$ ne dépassant pas un certain seuil positif (et pour toutes les tensions négatives), on peut admettre les inégalités suivantes :
+        $$p_n(x) - p_{n0} << n_{n0} \qquad \text{pour la région quasi-neutre N}$$
+        $$n_p(x) - p_{p0} << p_{p0} \qquad \text{pour la région quasi-neutre P}$$
+        On a donc pour les majoritaires
+        $$n_n(x) = n_{n0} \qquad \text{pour la région quasi-neutre N}$$
+        $$p_p(x) = p_{p0} \qquad \text{pour la région quasi-neutre P}$$
+
+        \item \textbf{Les courants de porteurs minoritaires dans les régions quasi-neutres sont des courants de diffusion}
+        
+        Dans les équations de courant $J_n$ et $J_p$ (voir chapitre précédent), puisqu'on néglige le champ $E$, on peut simplifier :
+        $$J_p = -q D_p \frac{dp_n}{dx} \qquad \text{pour la région quasi-neutre N}$$
+        $$J_n = q D_n \frac{dn_p}{dx} \qquad \text{pour la région quasi-neutre P}$$
+
+        \item \textbf{Dans la zone de déplétion, les relations de Boltzmann restent valables}
+        
+        Par l'hypothèse de faible injection on a $n_n(l_n) = n_{n0}$ et $p_p(-l_p) = p_{p0}$, les relations de Boltzmann prennent alors une forme simplifiée :
+        $$n_p(-l_p) = n_{p0} e^{qV/kT} \qquad ; \qquad p_n(l_n) = p_{n0} e^{qV/kT}$$
+        Ce sont les conditions aux limites recherchées pour les équations de continuité des porteurs.
+
+        \item \textbf{On néglige les phénomènes de recombinaison et de génération dans la zone de transition}
+        
+        Les hypothèses précédentes premettent de calculer la répartition des porteurs minoritaires dans les zones quasi-neutres, ainsi que les densités de courant des porteurs minoritaires, en particulier $J_p(l_n)$ et $J_n(-l_p)$.
+
+        En régime permanent, l'équation de continuité des électrons en l'absence d'une soruce $G$ de génération extérieure s'écrit
+        $$\frac{dJ_n}{dx} = qU_n(x)$$
+        $U_n$ est le taux de recombinaison. On intègre sur la zone de déplétion :
+        $$J_n(l_n) = J_n(-l_p) + q \int_{-l_p}^{l_n} U_n(x) \: dx$$
+\end{enumerate}
+
+Le calcul de $J$ est possible, soit en admettant l'hypothèse 6, soit en calculant l'intégrale du teux de recombinaison. Les deux cas seront considérés par la suite.
 
 
 \end{document}
