@@ -1830,9 +1830,79 @@ Les répartitions $p_n(x)$ et $n_p(x)$ dépendent de $V$ et de la durée de vie 
         $$\frac{dJ_n}{dx} = qU_n(x)$$
         $U_n$ est le taux de recombinaison. On intègre sur la zone de déplétion :
         $$J_n(l_n) = J_n(-l_p) + q \int_{-l_p}^{l_n} U_n(x) \: dx$$
+
+        La densité totale de courant au point $l_n$ est donnée par
+        $$J = J_n(l_n) + J_p(l_n) = J_n(-l_p) + J_p(l_n) + q\int_{-l_p}^{l_n} U_n(x) \: dx$$
+
+        On fait l'approximation suivante (qui est notre équivalente à notre hypothèse) :
+        $$J = J_n(-l_p) + J_p(l_n)$$
 \end{enumerate}
 
 Le calcul de $J$ est possible, soit en admettant l'hypothèse 6, soit en calculant l'intégrale du teux de recombinaison. Les deux cas seront considérés par la suite.
+
+
+\subsubsection{Calcul de la relation courant-tension en régime permanent}
+
+Considérons la région quasi-neutre N, l'équation de continuité des trous en régime permanent ($\partial p_n / \partial t = 0$) et sans génération extérieure ($G_p = 0$) s'écrit
+$$\frac{dJ_p}{dx} = -qU_p \qquad ; \qquad U_p = \frac{p_n - p_{n0}}{\tau_p}$$
+
+D'après l'hypothèse 4, le courant de trous se réduit à
+$$J_p = -qD_p\frac{dp_n}{dx}$$
+On a donc
+$$D_p \frac{d^2 p_n}{dx^2} - \frac{p_n - p_{n0}}{\tau_p} = 0$$
+
+Cette équation admet pour intégrale générale
+$$p_n(x) = p_{n0} + A e^{-x/Lp} + B e^{x/Lp} \qquad ; \qquad L_p = \sqrt{D_p \tau_p}$$
+
+Les constantes $A$ et $B$ sont déterminées par les conditions aux limites :
+\begin{itemize}
+        \item Pour $x=l_n$, $p_n(l_n)$ est donné par le relation de Boltzmann
+        \item L'hypothèse faite pour $p_n(x)$ à l'autre extréimité de la région quasi-neutre N
+
+        On suppose qu'à l'extrémité du cristal, la recombinaison est infinie, càd l'excès de porteurs en ce point retombe à zéro, la concentration en porteurs minoritaires est donc égale à la valeur d'équilibre.
+        $$p_n(\infty) = p_{n0}$$
+\end{itemize}
+
+On trouve donc
+$$p_n(x) = p_{n0} + p_{n0} (e^{qV/kT} - 1) e^{-(x-l_n)/L_p}$$
+$$J_p(x) = \frac{1}{L_p}qD_pp_{n0} (e^{qV/kT} - 1) e^{-(x-l_n)/L_p}$$
+Avec le même raisonnement :
+$$J_n(x) = \frac{1}{L_n}qD_nn_{p0} (e^{qV/kT} - 1) e^{(x+l_p)/L_n}$$
+
+D'après l'hypothèse 6, on a
+$$J = J_n(-l_p) + J_p(l_n) = J_s (e^{qV/kT} - 1)$$
+$$J_s = q\left(\frac{D_n n_{p0}}{L_n} + \frac{D_p p_{n0}}{L_p}\right) = qn_i^2 \left(\frac{1}{N_A} \sqrt{\frac{D_n}{\tau_n}} + \frac{1}{N_D}\sqrt{\frac{D_p}{\tau_p}}\right)$$
+($J_s$ est le courant de saturation)
+
+\begin{center} \includegraphics[scale=0.32]{images/pn-courant-x.png} \end{center}
+($N_A = 10N_D$ dans ce graphe)
+
+\medskip
+
+On peut obtenir l'expression de la densité de courant des porteurs majoritaires en faisant $J - J_p(x)$ ou $J - J_n(x)$ en fonction de la région
+
+\medskip
+
+Pour se rapprocher du cas de la diode idéale ($J = 0$ pour $V < 0$), on chereche à réduire $J_s$, il faut donc :
+\begin{itemize}
+        \item Utiliser un semiconducteur ayant un $n_i$ faible
+        \item Fabriquer le dispositif de manière à obtenir $\tau_p$ et $\tau_n$ aussi grand que possible
+\end{itemize}
+
+Les valeurs de $N_A$ et $N_D$ seront, en général, déterminées par d'autres considérations (avalanche, procédé de fabrication)
+
+\medskip
+
+En pratique le profil des jonctions PN est souvent asymétrique. Pour une jonction abrupte $P+N$ ($N_A >> N_D$ donc $p_{n0} >> n_{p0}$), on a
+$$J_p(l_n) >> J_n(-l_p)$$
+$$J \approx J_p(l_n) = \frac{qn_i^2}{N_D} \sqrt{\frac{D_p}{\tau_p}}\left(e^{qV/kT} - 1\right)$$
+
+Le courant total dépend uniquement des paramètres de la région faiblement dopée.
+
+
+\subsubsection{Effets de la température}
+
+Le courant de saturation $I_s$ dépend de la température essentiellement pour l'intermédaire de $n_i^2 \sim T^3\cdot e^{-E_g/kT}$
 
 
 \end{document}
