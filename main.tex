@@ -1664,7 +1664,7 @@ $$V_H = I\cdot E_T$$
 
 En appliquant une tension continue $V$ aux bornes du dispositif, on obtient une caractéristique courant-tension non linéaire, celle d'une diode.
 
-$$I = I_S \left(e^{qV/kT} -1\right)$$
+$$I = I_s \left(e^{qV/kT} -1\right)$$
 
 Le plan de séparation des deux régions $P$ et $N$ s'appelle "jonction métallurgique"
 
@@ -1903,6 +1903,68 @@ Le courant total dépend uniquement des paramètres de la région faiblement dop
 \subsubsection{Effets de la température}
 
 Le courant de saturation $I_s$ dépend de la température essentiellement pour l'intermédaire de $n_i^2 \sim T^3\cdot e^{-E_g/kT}$
+
+La dépendance de $n_i^2$ par rapport à la température peut être caractérisée par l'approximation suivante :
+$$n_I^2(T) = n_i^2(T_0)\cdot e^{a(T-T_0)}$$
+$T_0 = 300 K$ et $a = 0,18 K^{-1}$ pour le Silicium
+
+$$\left(\frac{dV}{dt}\right)_{I \text{ cst}} = \frac{V}{T} - \frac{kT}{q}\frac{d \ln(I_s)}{dT} = \frac{V}{T} - \frac{kT}{q}a < 0$$
+
+En pratique, pour le Silicium, on prend comme règle que pour maintenir le courant direct constant, il faut réduire la tension appliquée de $2 \: mV/K$
+
+\subsubsection{Jonction PN courte}
+
+Pour beaucoup d'applications, on ne peut pas considérer les zones quasi-neutres de la jonction PN comme ayant une longueur infinie.
+
+La jonction est considérée courte si la longueur $W$ de la région quasi-neutre est nettement plus petite que la longueur de diffusion des porteurs minoritaires. Dans ce cas on peut simplifier l'expression obtenue précédemment :
+$$p_n(x) = p_{n0} + p_{n0}(e^{qV/kT} - 1)(1 - \frac{x}{W})$$
+On obtient donc une répartition linéaire des porteurs minoritaires dans la zone quasi-neutre N. La densité de courant de trous est constante
+$$J_p(x) = J_p(0) = (qD_p p_{n0}/W)(e^{qV/kT} - 1)$$
+Ce qui correspond à la même expression que pour la jonction longue mais avec $L_p$ remplacé par $W$
+
+
+\subsection{Non-idéalités}
+
+\subsubsection{Faible tension}
+
+A faible tension, à cause du courant de génération-recombinaison (GR) dans la zone de déplétion, la diode ne suit pas la loi idéale.
+
+\begin{itemize}
+        \item Courant de diffusion :
+        $$I_D = I_s\cdot (e^{V_D/\phi_T} - 1) \quad ; \quad I_s \text{ dépend de $n_i^2$}$$
+
+        \item Courant de génération-recombinaison :
+        $$I_{rg} = I_{s,rg}\cdot (e^{V_D/(2\phi_T)} - 1) \quad ; \quad I_{s,rg} \text{ dépend de $n_i$}$$
+\end{itemize}
+
+A faible tension $I_{rg} >> I_D$, le courant total vaut $I = I_D + I_{rg}$. On a donc une pente (en échelle log) un peu plus faible à basse tension
+
+Pour le Silicium en inverse ($V<0$), $J_{sr,g} >> J_s$ à moins de $300\: K$, mais $J_{sr,g} << J_s$ à plus de $450 \: K$
+
+\subsubsection{Claquage des diodes ($V<<0$)}
+
+Il y a 2 mécanismes de claquage, le champ interne en inverse :
+\begin{itemize}
+        \item Augmente avec le potentiel et peut arracher directement les électrons de leurs liens de valence, c'est l'effet \textbf{Zener} (les électrons franchissent la bande interdite par effet tunnel à partir de $100\: V/\mu m$). La tension de claquage $V_B$ diminue quand $T$ augmente
+        \item Accélère les électrons qui provoquent des collisions ionisantes, c'est l'effet \textbf{avalanche}. La tension de claquage $V_B$ augmente avec $T$
+\end{itemize}
+
+\subsubsection{Forte injection et R série ($V>>0$)}
+
+\begin{itemize}
+        \item Faible injection :
+        $$I \propto e^{V/\phi_T}$$
+
+        \item Forte injection :
+        $$I \propto e^{V/(2\phi_T)}$$
+
+        \item Encore plus forte injection :
+        
+        Apparition d'une résistance série $R_S$
+        \begin{center}\includegraphics[scale=0.6]{images/injection-rs.png}\end{center}
+        $$I = I_s\cdot e^{q(V^* - R_S I)/2kT}$$
+\end{itemize}
+
 
 
 \end{document}
