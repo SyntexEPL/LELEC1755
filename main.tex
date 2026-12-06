@@ -1754,15 +1754,16 @@ La continuité du champ et du potentiel électrostatique est assurée aux points
 $$N_A l_{p0} = N_D l_{n0}$$
 $$\frac{q}{2\epsilon_s}\left(N_A l_{p0}^2 + N_Dl_{n0}^2\right) = \phi_{n0} - \phi_{p0} = \phi_0$$
 On trouve donc
-$$l_{p0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_D}{N_A(N_A + N_D)}} \qquad ; \qquad l_{n0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_A}{N_D(N_A + N_D)}}$$
+$$l_{p0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0 N_D}{N_A(N_A + N_D)}} \qquad ; \qquad l_{n0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0l_p = \sqrt{\frac{2\varepsilon_s}{q} (\phi_0 - V) \frac{N_D}{N_A(N_A + N_D)}}, \quad l_n = \sqrt{\frac{2\varepsilon_s}{q} (\phi_0 - V) \frac{N_A}{N_D(N_A + N_D)}}
+ N_A}{N_D(N_A + N_D)}}$$
 $$l_{p0} + l_{n0} = \sqrt{\frac{2\epsilon_s}{q}\frac{\phi_0(N_A + N_D)}{N_AN_D}}$$
 
-$$E_{\text{max}} = E(0) = -\sqrt{\frac{2q}{\epsilon_s} \frac{\phi_o N_A N_D}{N_A + N_D}} = -\frac{2\phi_o}{l_{p0} + l_{n0}}$$
+$$E_{\text{max}} = E(0) = -\sqrt{\frac{2q}{\epsilon_s} \frac{\phi_0 N_A N_D}{N_A + N_D}} = -\frac{2\phi_0}{l_{p0} + l_{n0}}$$
 
 En pratique les jonctions PN présentent souvent une nette asymétrie de dopage. Si $N_A >> N_D$, on parle d'une jonction $P+N$ et les relations se simplifient :
-$$l_{p0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o N_D}{N_A^2}} \ll l_{n0} \qquad ; \qquad l_{n0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o}{N_D}}$$
-$$l_{p0} + l_{n0} \approx \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_o}{N_D}} = l_{n0}$$
-$$E_{max} = E(0) = -\sqrt{\frac{2q}{\varepsilon_s} \phi_o N_D} = -\frac{2\phi_o}{l_{n0}}$$
+$$l_{p0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0 N_D}{N_A^2}} \ll l_{n0} \qquad ; \qquad l_{n0} = \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0}{N_D}}$$
+$$l_{p0} + l_{n0} \approx \sqrt{\frac{2\varepsilon_s}{q} \frac{\phi_0}{N_D}} = l_{n0}$$
+$$E_{max} = E(0) = -\sqrt{\frac{2q}{\varepsilon_s} \phi_0 N_D} = -\frac{2\phi_0}{l_{n0}}$$
 
 
 \subsection{Jonction PN abrupte polarisée par une tension continue}
@@ -1966,5 +1967,72 @@ Il y a 2 mécanismes de claquage, le champ interne en inverse :
 \end{itemize}
 
 
+\subsection{Comportement dynamique}
+
+\subsubsection{Modèle "Petits Signaux" basse fréquence}
+
+$$v(t) = V_0 + v_1(t) \qquad ; \qquad i(t) = I_0 + i_1(t)$$
+
+On veut établir une relation linéaire entre $i_1(t)$ et $v_1(t)$
+
+Pour le cas d'un signal $v_1(t)$ basse fréquence, on peut faire l'hypothèse qu'on respecte la relation courant-tenson statique :
+$$i(t) = I_s (e^{qV_0/kT} e^{qv_1(t)/kT} - 1)$$
+
+Si l'amplitude de $v_1(t)$ est suffisamment faible ($|v_1(t)| < kT/q$), on peut conserver seulement le terme du premier ordre de la série de Taylor de l'exponentielle :
+$$I_0 = I_s(e^{qV_0/kT} - 1) \qquad ; \qquad i_1(t) = I_s e^{qV_0/kT}\cdot \left(\frac{q}{kT}\right)\cdot v_1(t)$$
+On peut aussi écrire ces relations sous la forme suivante :
+$$i_1(t) = g_o v_1(t) \qquad ; \qquad g_o = \frac{q}{kT}(I_0 + I_s)$$
+$g_o$ est la conductance dynamique de la jonction au point de fonctionnement
+
+\medskip
+
+En sens passant, dès que $V_0$ dépasse quelques $kT/q$, on a $I_0 >> I_s$, $g_o$ devient alors
+$$g_o = \frac{q}{kT} I_0$$
+
+\subsubsection{Capacité de transition d'une jonction abrupte}
+
+L'application d'une polarisation $V$ entraîne un stockage de charges dans le dispositif, on peut associer à ces charges une capacité équivalente (à la fois pour la zone de transition et les zones quasi-neutres de diffusion)
+
+\medskip
+
+Les relations suivantes sont valables pour une jonction abrupte :
+$$l_p = \sqrt{\frac{2\epsilon_s}{q}(\phi_0 - V) \frac{N_D}{N_A(N_A + N_D)}} \qquad ; \qquad l_n = \sqrt{\frac{2\epsilon_s}{q}(\phi_0 - V)\frac{N_A}{N_D(N_A + N_D)}}$$
+
+Représentons par $Q_j$ la charge d'espace présente de chaque côté de la jonction métallurgique. L'approximation de déplétion pour une jonction abrupte de surface $A$ donne
+$$Q_j = A_q N_D l_n = AqN_A l_p$$
+
+Une augmentation $\Delta V$ de la tension entraîne une réduction $\Delta Q_j$ de la charge d'espace. On définit la capacité de la zone de transition par
+$$C_T = \lim\limits_{\Delta V \rightarrow 0}\left|\frac{\Delta Q_j}{\Delta V}\right| = \left|\frac{dQ_j}{dV}\right|$$
+
+Le réarrangement des porteurs majoritaires suite à une variation de $V$ se produit très rapidement (ordre de $10^{-12} \; s$). Il en résulte que, même pour des variations à très hautes fréquences, les résultats trouvé précédemment fonctionnent.
+
+\medskip
+
+On peut réarrangé et écrire pour une jonction abrupte
+$$Q_j = 2AK_a\sqrt{\phi_0 - V} \qquad ; \qquad K_a = \sqrt{\frac{\epsilon_sq}{2}\frac{N_AN_D}{N_A + N_D}}$$
+$$C_T = \frac{AK_a}{\sqrt{\phi_0 - V}} = \frac{A\epsilon_s}{l_n + l_p}$$
+Pour un profil de dopage linéaire, on trouve
+$$C_T = \frac{AK_1}{(\phi_0 - V)^{1/3}} = \frac{A\epsilon_s}{l_n + l_p}$$
+
+\subsubsection{Capacité de diffusion dune jonction abrupte}
+
+Une analyse quasi-statique n'est plus valable, la calcul de la capacité de diffusion demande une analyse dynamique, qui met en évidence les dépendances vis-à-vis de la fréquence de la tension appliquée. Une analyse simplifiée est néanmoins possible.
+
+\medskip
+
+Notons $Q$ la charge totale de minoritaires en excès dans les zones quasi-neutres :
+$$Q = Q_{nP} + Q_{pN}$$
+où $Q_{nP}$ ($Q_{pN}$) note les électrons (trous) dans la zone P(N)
+
+Le courant dynamique résultant d'une variation de ces charges est
+$$I = \frac{dQ}{dt} = \frac{dQ}{dV} \cdot \frac{dV}{dt} = C_\text{diff} \cdot \frac{dV}{dt} \qquad ; \qquad C_\text{diff} = \frac{dQ_{nP}}{dV} + \frac{dQ_{pN}}{dV}$$
+
+Dans le cas d'une jonction courte, on peut trouver, par intégration du profil linéaire de minoritaires, dans la zone P de longueur $w_P$ :
+$$Q_{nP}(V_0) = \frac{1}{2} A q w_P n_{P0} \left[e^{V_0/\phi_T} - 1\right]$$
+$$\frac{dQ_{nP}}{dV} = \frac{d}{dV}\left[Q_{nP0}\left(e^{V_0/\phi_T} - 1\right)\right] = \frac{Q_{nP0}}{\phi_T}\left(e^{V_0/\phi_T}\right) \approx \frac{Q_{nP}}{\phi_T}$$
+Par analogie pour $Q_{pN}$, on obtient
+$$C_\text{diff} = \frac{e^{V_0/\phi_T}}{\phi_T}[Q_{nP0} + Q_{pN0}] \approx \frac{Q_{nP} + Q_{nP}}{\phi_T}$$
+$$C_\text{diff} = \frac{Aq}{2\phi_T}e^{V_0/\phi_T}[w_Pn_{p0} + w_Np_{n0}]$$
+$C_\text{diff}$ est une fonction croissante de $V_0$, elle devient bien supérieur à $C_T$ pour des tensions très passantes ($>> 0$), tandis que $C_T$ est bien supérieur pour des tension faibles ou négatives.
 
 \end{document}
