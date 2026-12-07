@@ -2035,4 +2035,74 @@ $$C_\text{diff} = \frac{e^{V_0/\phi_T}}{\phi_T}[Q_{nP0} + Q_{pN0}] \approx \frac
 $$C_\text{diff} = \frac{Aq}{2\phi_T}e^{V_0/\phi_T}[w_Pn_{p0} + w_Np_{n0}]$$
 $C_\text{diff}$ est une fonction croissante de $V_0$, elle devient bien supérieur à $C_T$ pour des tensions très passantes ($>> 0$), tandis que $C_T$ est bien supérieur pour des tension faibles ou négatives.
 
+
+\break
+\section{Bipolaire}
+
+Le transistor bipolaire exploite à la fois le déplacement de porteurs majoritaires et de porteurs minoritaires, d'où son nom. Les porteurs principaux (électrons pour NPN, trous pour PNP), circulent de l'émetteur vers le collecteur.
+
+\begin{center} \includegraphics[scale=0.3]{images/bipolaire.png} \end{center}
+
+NPN intrinsèque :
+
+\begin{center} \includegraphics[scale=0.3]{images/bipolaire-intr.png} \end{center}
+
+Les courants ($I_B$, $I_E$ et $I_C$) sont considérés positifs lorsqu'ils entrent dans le dispositif.
+
+\subsection{Polarisation normale : régime actif}
+
+Le transistor bipolaire NPN est formé d'un assemblage de deux diodes PN, la zone P doit être la plus mince possible. Il est important également que le dopage de la zone N d'émetteur soit significativement plus important que le dopage de la zone N de collecteur.
+
+En fonctionnement normal, le transistor est polarisé de telle sorte que la diode B-E soit passante, et la diode B-C bloquée, on aura donc $V_C > V_B > V_E$
+\begin{center} \includegraphics[scale=0.35]{images/deux-diodes.png} \end{center}
+
+
+\subsection{Analyse rapide de l'injection de courant}
+
+En sens passant, le courant de l'émetteur vers la base est principalement formé d'électrons venant de l'émetteur (où ils sont majoritaires), vers la base (où ils deviennent minoritaires). Puisque l'émetteur est fortement dopé, il y a beaucoup moins de porteurs P circulant de la base vers l'émetteur.
+
+La base étant très étroite, ces minoritaires injectés n'ont pratiquement pas le temps de se recombiner avec les majoritaires P de la base, avant de se trouver à proximité de la jonction B-C, qui sera donc passante pour eux. Ils se retrouveront presque tous dans le collecteur (où ils redeviennent majoritaires), et retournes à la source d'alimentation.
+\begin{center} \includegraphics[scale=0.35]{images/bipolaire-injection.png} \end{center}
+
+$I_{CBP}$ : Courant de fuite de la diode C-B bloquée (très petit)
+
+$\gamma$ : Rendement de l'émetteur $\approx 1$
+
+$\alpha$ : Recombinaison dans la base $\approx 0.99$
+
+On en déduit les courants :
+$$I_C = -\alpha I_E + I_{CBO} \approx -\alpha I_E \qquad ; \qquad I_E = -(I_C + I_B)$$
+
+$$I_C \approx \frac{\alpha}{1 - \alpha} I_B = \beta I_B$$
+
+\subsubsection{Modèle simple}
+
+\begin{center} \includegraphics[scale=0.35]{images/bipolaire-modele.png} \end{center}
+
+Courbes caractéristiques :
+\begin{center} \includegraphics[scale=0.3]{images/bipolaire-modele-courbe.png} \end{center}
+
+
+\subsection{Analyse du fonctionnement}
+
+Le régime "actif" (comportement normal du transistor) correspond à
+$$V_{EB} \approx -0.7\:V \qquad ; \qquad V_{CB} = \text{qqs volts}$$
+
+\begin{center} \includegraphics[scale=0.4]{images/bipolaire-dimension.png} \end{center}
+
+\subsubsection{Jonction base-émetteur passante}
+
+On néglige la recombinaison dans la base. Les expressions pour une diode courte conviennent directement :
+
+$$n_B'(0) = n_{0B} \left[e^{-V_{EB}/\phi_T} - 1\right] \approx n_{0B} e^{-V_{EB}/\phi_T}$$
+$$n_B'(w_B) = n_{0B} \left[e^{-V_{CB}/\phi_T} - 1\right] \approx -n_{0B} << n_B'(0)$$
+(le prime veut dire concentration en excès)
+
+Le courant d'émetteur est la somme de deux termes $J_{nB}$ et $J_{pE}$
+
+Le calcul du courant $J_{nB}$ considère uniquement le terme de diffusion, la zone active de base (hors des zones de transition) étant considérée comme quasi-neutre :
+$$J_{nB} = q\cdot \mu_n \cdot \phi_T\cdot \frac{dn'}{dx}$$
+
+
+
 \end{document}
