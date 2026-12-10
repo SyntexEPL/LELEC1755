@@ -24,7 +24,6 @@
 
 \break
 
-\begin{comment}
 \break
 \refstepcounter{part}              % passe à la partie suivante
 \part*{Lignes de transimission}                  % titre non numéroté
@@ -1085,7 +1084,6 @@ Impédance caractéristique du mode $TE_{10}$ :
 $$Z_{TE_{10}} = \frac{\omega \mu}{\beta_{TE_{10}}} = \frac{\sqrt{\mu / \varepsilon}}{\sqrt{1 - (f_c / f)^2}} = \frac{Z_0}{\sqrt{1 - (\lambda / 2a)^2}}$$
 
 
-\end{comment}
 
 \begin{comment}
 \break
@@ -2177,6 +2175,71 @@ V_{CE} &= -\phi_T \ln\left(\frac{I_R}{I_s}\right) + \phi_T \ln\left(\frac{I_F}{I
 \end{flalign*}
 \end{minipage}
 
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\includegraphics[scale=0.18]{images/bipolaire-caract-base.png}
+(En base commune)
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.48\linewidth}
+\centering
+\includegraphics[scale=0.18]{images/bipolaire-carac-emetteur.png}
+(En émetteur commun)
+\end{minipage}
+
+
+\subsection{Limites des approximations du modèle}
+
+\subsubsection{Effet Early}
+
+En mesurant $I_C$ par rapport à $V_{CE}$, à courant de base constant (ce qui revient à utiliser le transistor en émetteur commun), on observe une pente significative pour des tensions positives.
+
+L'explication physique de ce phénomène est que les zones de transition des joncctions base-émetteur et base-collecteur, qui ont été supposées constantes quel que soit la tension appliquée, ne le sont pas. C'est surtout la variation de la largeur de la jonction bloquée base-collecteur qui va faire varier la longueur de la base, ce qui fait varier la pente du profil de porteurs, et donc le courant.
+\begin{center} \includegraphics[scale=0.25]{images/bipolaire-early.png} \end{center}
+
+Si le collecteur est moins dopé que la base, la zone de déplétion se développera plus du côté le moins dopé, l'effet Early sera donc réduit.
+
+Une modélisation physique est possible, mais très complexe.
+
+\medskip
+
+On observe que $\beta_F$ (et $I_C$) augmente si $V_{CE}$ augmente. On observe aussi que les différentes droites des caractéristiques convergent vers une même tension $-V_A$ (valeur typique : $V_A = 100\:V$) sur l'axe négatif. On trouve donc
+$$I_C = \beta_{F0}I_B\left(1 + \frac{V_{CE}}{V_A}\right)$$
+
+Pour modéliser cet effet, il suffit d'ajouter une résistance $R_A = V_A/I_F$ \textbf{en parallèle avec la source de courant} dans les modèles précédents.
+
+\subsubsection{Variations du gain en courant}
+
+$\beta_F$ n'est pas constant pour les faibles courants (recombinaison plus négligeable), ni pour les forts courants (hypothèse de faible injection non satisfaite).
+
+\begin{center} \includegraphics[scale=0.25]{images/bipolaire-changement-bf.png} \end{center}
+
+\textbf{Influence de la température} :
+
+\begin{itemize}
+        \item Le courant de saturation $I_s$ dépend de la température
+        \item Le gain en courant $\beta_F$ dépend également de la température
+\end{itemize}
+
+On modélise souvent ces effets par l'ajout de sources parasites :
+\begin{center} \includegraphics[scale=0.25]{images/bipolaire-temperature.png} \end{center}
+Pour du Si, les sources valent typiquement $\partial V_{th} = 4 \: mV/K$ et $\partial I_{th} = 0.01 I_B/K$
+
+\subsection{Comportement dynamique}
+
+Pour des signaux variationnels aux fréquences habituelles, on peut utiliser le modèle général, en écrivant les relations de courant en fonction des chrages ($\tau_T$ = temps de transit dans la base)
+
+$$Q_F = \tau_T I_F \qquad ; \qquad Q_R = \tau_T I_R$$
+
+Les graphes suivants représentent les profils de charge correspondants, à partir desquels ont peut exprimer le courant dans chaque sens :
+\begin{center} \includegraphics[scale=0.25]{images/bipolaire-dynamique-charge.png} \end{center}
+
+\subsubsection{Généralisation par le modèle de charges}
+
+\begin{center} \includegraphics[scale=0.3]{images/bipolaire-model-charge.png} \end{center}
+
+On a ajouté des courants dynamiques correspondant aux variations des charges dans le temps. Pour calculer ces variations, on utilise une approximation quasi-statique qui consiste à utiliser les expressions statiques des charges calculées précédemment et à dériver leurs variations par rapport aux tensions appliquées :
+$$I = \frac{dQ}{dt} = \frac{dQ(V)}{dt} = \frac{dQ}{dt}\cdot \frac{dV}{dt}$$
 
 
 \end{document}
