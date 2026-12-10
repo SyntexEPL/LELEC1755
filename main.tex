@@ -1487,9 +1487,9 @@ $$R = rnp$$
 avec $r$ une constante qui dépend du matériau
 
 \textbf{A l'équilibre} (on parle donc de $n_0$ et $p_0$), le taux de génération est égale au taux de recombinaison
-$$G = G_i = R_i = r n_i p_i = r n_i^2$$
+$$R = rn_0p_0 = \underbrace{G = G_i}_\text{$G$ ne dépend pas de $p$ et $n$} = R_i = r n_i p_i = r n_i^2$$
 
-En égalant les taux de recombinaison et de génération pour un semi-conducteur dopé, on obtient
+On a donc
 $$\boxed{p_0n_0 = n_i^2}$$
 
 ($n_i$ augmente avec la température et diminue avec le band-gap)
@@ -1500,20 +1500,20 @@ $$\boxed{p_0n_0 = n_i^2}$$
 \begin{itemize}
         \item Semi-conducteur type $N$ :
         
-        $$N_d >> n_i \quad \text{ et } n_n \approx N_d$$
+        $$N_d >> n_i \quad \text{ et } \quad n_{n0} \approx N_d$$
         où $n_n$ est la notation pour la concentration d'électrons dans une zone dopée $N$
 
         Le courant est principalement dû aux électrons, ce sont les \textbf{majoritaires}
 
         On peut également trouver la concentration de trous dans la zone $N$
-        $$p_n = \frac{n_i^2}{n_n} = \frac{n_i^2}{N_d} << n_n$$
+        $$p_{n0} = \frac{n_i^2}{n_{n0}} = \frac{n_i^2}{N_d} << n_{n0}$$
         Ce sont les \textbf{minoritaires}
 
         \item Semi-conducteur type $P$ :
         
-        $$N_a >> n_i \quad \text{ et } p_p \approx N_a$$
+        $$N_a >> n_i \quad \text{ et } \quad p_{p0} \approx N_a$$
         Le courant est principalement dû aux trous, ce sont les \textbf{majoritaires}
-        $$n_p = \frac{n_i^2}{p_p} = \frac{n_i^2}{N_a} << p_p$$
+        $$n_{p0} = \frac{n_i^2}{p_{p0}} = \frac{n_i^2}{N_a} << p_{p0}$$
 \end{itemize}
 
 On pourra souvent négliger les minoritaires
@@ -2075,13 +2075,14 @@ $$I_C = -\alpha I_E + I_{CBO} \approx -\alpha I_E \qquad ; \qquad I_E = -(I_C + 
 
 $$I_C \approx \frac{\alpha}{1 - \alpha} I_B = \beta I_B$$
 
+\begin{comment}
 \subsubsection{Modèle simple}
 
 \begin{center} \includegraphics[scale=0.35]{images/bipolaire-modele.png} \end{center}
 
 Courbes caractéristiques :
 \begin{center} \includegraphics[scale=0.3]{images/bipolaire-modele-courbe.png} \end{center}
-
+\end{comment}
 
 \subsection{Analyse du fonctionnement}
 
@@ -2102,6 +2103,79 @@ Le courant d'émetteur est la somme de deux termes $J_{nB}$ et $J_{pE}$
 
 Le calcul du courant $J_{nB}$ considère uniquement le terme de diffusion, la zone active de base (hors des zones de transition) étant considérée comme quasi-neutre :
 $$J_{nB} = q\cdot \mu_n \cdot \phi_T\cdot \frac{dn'}{dx}$$
+
+Dans le cas d'un profil de base homogène, cette pente se calcule à partir des concentrations aux extrémités en supposant le profil triangulaire de pente constante :
+$$J_{nB} = q\mu_n \phi_T \frac{n_{P0}}{w_B}\left[e^{\frac{-V_{EB}}{\phi_T}} - 1\right] \quad \Rightarrow \quad A J_{nB} = \frac{Q_{nB0}}{\tau_T}\left[e^{\frac{-V_{EB}}{\phi_T}} - 1\right]$$
+
+Le courant $J_{pE}$ se calcul sur base de la diffusion de l'excès de minoritaires dans la zone quasi-neutre d'émetteur, on a comme dans la diode :
+$$J_{pE} = -q\mu_{pE}\phi_T\frac{dp_{E}'}{dx} = -\frac{q\mu_{pE}\phi_Tp_{E0}}{w_E}\left(e^{\frac{V_{BE}}{\phi_T}} - 1\right)$$
+
+On obtient le courant complet :
+$$I_E = A(J_{nB} + J_{pE}) \qquad ; \qquad I_B = -AJ_{pE} \qquad ; \qquad I_C = -AJ_{nB}$$
+
+\subsubsection{Jonction base-collecteur bloquée}
+
+Seuls les électrons (minoritaires) arrivent au collecteur, qui est une jonction bloquée. Le courant de collecteur est donc principalement fonction de $J_{nB}$ (on suppose $J_{pC} = 0$)
+
+$$I_C = -AJ_{nB} = I_s \left[e^{\frac{-V_{EB}}{\phi_T}} - 1\right] = I_F \qquad \text{avec }\quad I_s = Aq\mu_n \phi_T \frac{n_{P0}}{w_B}$$
+
+$I_F$ est le \textbf{courant de transport}
+
+Le courant d'émetteur est la somme des 2 composantes :
+$$I_E = A(J_{nB} + J_{pE}) = -\left(1 + \frac{1}{\beta_F}\right) I_F$$
+Le courant de base se calcul avec Kirchhoff :
+$$I_B = -(I_E + I_C) = \frac{I_F}{\beta_F} \qquad \text{avec }\quad \beta_F = \frac{J_{nB}}{J_{pE}} = \frac{\mu_{nB}w_EN_{DE}}{\mu_{pE}w_BN_{AB}}$$
+
+\subsubsection{Modèle en régime actif}
+
+\begin{center} \includegraphics[scale=0.4]{images/bipolaire-model-actif.png} \end{center}
+
+\subsubsection{Régime inverse}
+
+En régime inverse, les polarités sont tells que la diode base-collecteur est passante, et la diode base-émetteur bloquée
+\begin{center} \includegraphics[scale=0.3]{images/bipolaire-inverse.png} \end{center}
+
+Si la géométrie était symétrique, on aurait le même fonctionnement.
+
+$$n_B'(w_B) = n_{0B}\left[e^{\frac{-V_{CB}}{\phi_T}} - 1\right] \approx n_{0B} e^{\frac{-V_{CB}}{\phi_T}}$$
+$$n_B'(0) = n_{0B}\left[e^{\frac{-V_{EB}}{\phi_T}} - 1\right] \approx -n_{0B} << n_B'(w_B)$$
+
+On trouve le courant de transport inverse $I_R$ :
+
+$$I_E = AJ_{nB} = I_R = I_s\left[e^{\frac{-V_{CB}}{\phi_T}}-1\right] \qquad \text{avec }\quad I_s=Aq\mu_n\phi_T\frac{n_{P0}}{w_B}$$
+($I_s$ garde la même valeur)
+$$I_C = -A(J_{nB} + J_{pC}) = -\left(1 + \frac{1}{\beta_R}\right) I_R \qquad \text{avec }\quad \beta_R = \frac{J_{nB}}{J_{pC}}$$
+$$I_B = -(I_E + I_C) = \frac{I_R}{\beta_R} \quad \Rightarrow \quad I_E = \beta_R I_B$$
+
+La dissymétrie fait que $\beta_F >> \beta_R$
+
+\subsubsection{Régime saturé}
+
+En régime saturé, les 2 jonctions sont passantes
+
+\begin{center} \includegraphics[scale=0.3]{images/bipolaire-sature.png} \end{center}
+
+On peut analyser ce mode de fonctionnement comme la superposition du régime normal et du régile inverse :
+$$J_{nB} = \frac{1}{A} \left[\underbrace{I_s\left(e^{\frac{-V_{EB}}{\phi_T}} - 1\right)}_{I_F} - \underbrace{I_s\left(e^{\frac{-V_{CB}}{\phi_T}} - 1\right)}_{I_R}\right]$$
+
+\begin{center} \includegraphics[scale=0.35]{images/bipolaire-sature-courant.png} \end{center}
+
+Pour savoir si le transistore sature, il faut l'analyser dans son circuit
+
+\subsubsection{Modèle complet (Ebers et Moll)}
+
+\begin{minipage}[c]{0.45\linewidth}
+\begin{center} \includegraphics[scale=0.38]{images/ebers-moll.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{flalign*}
+I_C &= -A(J_{nB} + J_{pC}) = (I_F - I_R) - \frac{I_R}{\beta_R}\\
+I_E &= A(J_{pE} + J_{nB}) = -(I_F - I_R) - \frac{I_F}{\beta_F}\\
+I_B &= -(I_E + I_C) = \frac{I_F}{\beta_F} + \frac{I_R}{\beta_R}\\
+V_{CE} &= -\phi_T \ln\left(\frac{I_R}{I_s}\right) + \phi_T \ln\left(\frac{I_F}{I_s}\right)= \phi_T \ln\left(\frac{I_F}{I_R}\right)
+\end{flalign*}
+\end{minipage}
 
 
 
