@@ -1969,23 +1969,23 @@ Il y a 2 mécanismes de claquage, le champ interne en inverse :
 
 \subsubsection{Modèle "Petits Signaux" basse fréquence}
 
-$$v(t) = V_0 + v_1(t) \qquad ; \qquad i(t) = I_0 + i_1(t)$$
+$$v(t) = V_o + v_1(t) \qquad ; \qquad i(t) = I_o + i_1(t)$$
 
 On veut établir une relation linéaire entre $i_1(t)$ et $v_1(t)$
 
 Pour le cas d'un signal $v_1(t)$ basse fréquence, on peut faire l'hypothèse qu'on respecte la relation courant-tenson statique :
-$$i(t) = I_s (e^{qV_0/kT} e^{qv_1(t)/kT} - 1)$$
+$$i(t) = I_s (e^{qV_o/kT} e^{qv_1(t)/kT} - 1)$$
 
 Si l'amplitude de $v_1(t)$ est suffisamment faible ($|v_1(t)| < kT/q$), on peut conserver seulement le terme du premier ordre de la série de Taylor de l'exponentielle :
-$$I_0 = I_s(e^{qV_0/kT} - 1) \qquad ; \qquad i_1(t) = I_s e^{qV_0/kT}\cdot \left(\frac{q}{kT}\right)\cdot v_1(t)$$
+$$I_o = I_s(e^{qV_o/kT} - 1) \qquad ; \qquad i_1(t) = I_s e^{qV_o/kT}\cdot \left(\frac{q}{kT}\right)\cdot v_1(t)$$
 On peut aussi écrire ces relations sous la forme suivante :
-$$i_1(t) = g_o v_1(t) \qquad ; \qquad g_o = \frac{q}{kT}(I_0 + I_s)$$
+$$i_1(t) = g_o v_1(t) \qquad ; \qquad g_o = \frac{q}{kT}(I_o + I_s)$$
 $g_o$ est la conductance dynamique de la jonction au point de fonctionnement
 
 \medskip
 
-En sens passant, dès que $V_0$ dépasse quelques $kT/q$, on a $I_0 >> I_s$, $g_o$ devient alors
-$$g_o = \frac{q}{kT} I_0$$
+En sens passant, dès que $V_o$ dépasse quelques $kT/q$, on a $I_o >> I_s$, $g_o$ devient alors
+$$g_o = \frac{q}{kT} I_o$$
 
 \subsubsection{Capacité de transition d'une jonction abrupte}
 
@@ -2046,6 +2046,8 @@ NPN intrinsèque :
 \begin{center} \includegraphics[scale=0.3]{images/bipolaire-intr.png} \end{center}
 
 Les courants ($I_B$, $I_E$ et $I_C$) sont considérés positifs lorsqu'ils entrent dans le dispositif.
+
+Nous analyserons ci-dessous le transistor \textbf{NPN}
 
 \subsection{Polarisation normale : régime actif}
 
@@ -2240,6 +2242,55 @@ Les graphes suivants représentent les profils de charge correspondants, à part
 
 On a ajouté des courants dynamiques correspondant aux variations des charges dans le temps. Pour calculer ces variations, on utilise une approximation quasi-statique qui consiste à utiliser les expressions statiques des charges calculées précédemment et à dériver leurs variations par rapport aux tensions appliquées :
 $$I = \frac{dQ}{dt} = \frac{dQ(V)}{dt} = \frac{dQ}{dt}\cdot \frac{dV}{dt}$$
+
+Le fonctionnement des diodes est décrit à partir de leur potentiel interne :
+$$\phi_{0E} = \phi_T \ln\left(\frac{N_{AB}N_{DE}}{n_i^2}\right) \qquad ; \qquad \phi_{0C} = \phi_T \ln\left(\frac{N_{AB}N_{DC}}{n_i^2}\right)$$
+Dans l'expression des charges de déplétion, on observe l'influence de la tension sur la largeur des zones de déplétion :
+$$Q_{DE} = Q_{DE0}\sqrt{\frac{V_{BE} + \phi_{0E}}{\phi_{0E}}} \qquad ; \qquad Q_{DC} = Q_{DC0}\sqrt{\frac{V_{BC}+\phi_{0C}}{\phi_{0C}}}$$
+Dans l'expression des charges de diffusion, on observe l'influence de la tension sur le profil des charges minoritaires dans la base :
+$$Q_F = \tau_T I_s \left[e^{\frac{V_{BE}}{\phi_T}} - 1\right] \qquad ; \qquad Q_R = \tau_T I_s \left[e^{\frac{V_{BC}}{\phi_T}}-1\right]$$
+En dérivant, on obtient
+$$I_C = \frac{Q_F - Q_R}{\tau_T} - \frac{Q_R}{\beta_R \tau_T} - \frac{d[Q_{DC} + Q_R]}{dV_{BC}}\cdot \frac{dV_{BC}}{dt}$$
+$$I_E = -\frac{Q_F - Q_R}{\tau_T} - \frac{Q_F}{\beta_F \tau_T} - \frac{d[Q_{DE} + Q_F]}{dV_{BE}}\cdot \frac{dV_{BE}}{dt}$$
+$$I_B = \frac{Q_F}{\beta_F \tau_T} + \frac{Q_R}{\beta_R \tau_T} + \frac{d[Q_{DE} + Q_F]}{dV_{BE}}\cdot \frac{dV_{BE}}{dt} + \frac{d[Q_{DC} + Q_R]}{dV_{BC}}\cdot \frac{dV_{BC}}{dt}$$
+En régime actif, $Q_R$ est négligeable, on a donc le modèle suivant :
+\begin{center} \includegraphics[scale=0.25]{images/bipolaire-actif-charge-model.png} \end{center}
+La résistance série de la connexion de base $r_{BB'}$ prend en compte la résistivité et la longueur de la zone de base
+
+
+\subsection{Modèle linéaire ou petit-signal}
+
+La linéarisation des équations n'a de sens pratique que pour le régime actif.
+
+Pour obtenir un modèle linéaire, il suffit de linéariser l'expression de la charge $q_F$.
+$$V_{BE}(t) = V_{BEo} + v_{BE}(t)$$
+
+On peut écrire
+$$q_F = q_{F0}\left(e^{\frac{V_{BEo}}{kT}}-1\right) + v_{BE} \frac{q}{kT} q_{F0}e^{\frac{V_{BEo}}{kT}}$$
+$$\frac{dq_F}{dt} = 0 + \frac{q}{kT} q_{F0} e^{\frac{V_{BEo}}{kT}} \frac{dv_{BE}}{dt}$$
+
+On trouve le courant de collecteur
+$$I_{Co} = \frac{q_{F0}}{\tau_T}\left(e^{\frac{V_{BEo}}{kT}} - 1\right) \qquad ; \qquad i_C = g_m v_{BE} \qquad ; \qquad g_m = \frac{q}{kT}\left(I_{Co} + \frac{q_{F0}}{\tau_T}\right)$$
+
+La paramètre $g_m = \frac{\partial I_C}{\partial V_{BE}}$ est, par définition la transconductance variationnelle du transistor. Pour le régime actif, on utilise l'approximation suivante
+$$g_m = \frac{q}{kT}I_{Co}$$
+
+L'expression du courant de base se décompose de la manière suivante
+$$I_{Bo} = \frac{q_{F0}}{\tau_{BF}}\left(e^{\frac{V_{BEo}}{kT}} - 1\right) \qquad ; \qquad i_B = \frac{V_{EB}}{r_\pi} + C_F \frac{dv_{BE}}{dt}$$
+$$\text{avec }\quad r_\pi = \frac{\tau_{BF}}{\tau_{T}}\frac{1}{g_m} \quad \text{et} \quad C_F = g_m\tau_T$$
+
+$C_F = \frac{dq_F}{dV_{BE}}$ représente la capacité de diffusion associée aux variations des charges stockées dans la base. $C_F$ et $r_\pi$ sont liés par
+$$C_F r_\phi = \tau_{BF}$$
+
+Il faut encore prendre en compte les capacités des zones de transition des jonctions E-B et B-C, et la résistance série du contact de base. A partir des expressions des charges des zones de déplétion $q_E$ et $q_C$, on peut déduire par linéarisation les capacités des zones de transition
+$$C_E = \frac{dq_E}{dV_{BE}} \qquad ; \qquad C_C = \frac{dq_C}{dV_{BC}}$$
+
+\begin{center} \includegraphics[scale=0.3]{images/bipolaire-petit-signal.png} \end{center}
+($C_\pi = C_F // C_E$)
+
+\subsection{Pour le PNP}
+
+\begin{center} \includegraphics[scale=0.3]{images/bipolaire-pnp.png} \end{center}
 
 
 \end{document}
