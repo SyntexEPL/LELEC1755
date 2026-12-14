@@ -2293,4 +2293,87 @@ $$C_E = \frac{dq_E}{dV_{BE}} \qquad ; \qquad C_C = \frac{dq_C}{dV_{BC}}$$
 \begin{center} \includegraphics[scale=0.3]{images/bipolaire-pnp.png} \end{center}
 
 
+
+\section{MOS}
+
+Le transistor MOS exploite le déplacement d'un seul type de porteurs, des électrons pour le NMOS et des trous pour le PMOS, entre la source et le drain.
+
+\begin{center} \includegraphics[scale=0.3]{images/symbol-mos.png} \end{center}
+
+Nous analyserons ci-dessous le \textbf{NMOS}
+
+\subsection{Structure et principe de fonctionnement}
+
+Les zones source et drain devront toujours être isolées du substrat, on a donc $V_{DB}$ et $V_{SB}$ positif pour un NMOS (pour garder les diodes bloquées).
+
+\begin{center} \includegraphics[scale=0.3]{images/mos-schema.png} \end{center}
+
+\subsubsection{Accumulation}
+
+\begin{center} \includegraphics[scale=0.25]{images/mos-accumulation.png} \end{center}
+
+Pour une tension $V_G$ suffisamment négative, les porteus libres majoritaires sous la grille (des trous pour le nmos), sont attirés par le champ électrique. Il y a renforcement du type P entre la source et le drain qui restent donc bien isolées.
+
+\subsubsection{Déplétion}
+
+\begin{center} \includegraphics[scale=0.25]{images/mos-depletion.png} \end{center}
+
+En augmentant progressivement $V_G$, on repousse les porteurs libres sous la grille, on réduit donc la concentration de porteurs libres qui s'y trouvent. Il n'y a aucun courant entre source et drain. La capacité entre grille et substrat va diminuer.
+
+\subsubsection{Inversion}
+
+\begin{center} \includegraphics[scale=0.25]{images/mos-inversion.png} \end{center}
+
+En continuant à augmenter la tension $V_G$, on finit par attirer sour la grille des porteurs minoritaires (les électrons). Ils viennent des deux zones N de source et drain.
+
+Si la tension appliquée entre source et drain reste faible, le canal produit est pratiquement de même épaisseur sur toute sa longueur. Mais si la tension entre source et drain devient grande, il peut y avoir des variation importantes de champ électrique et donc d'épaisseur de canal. À partir d'une certaine valeur, le courant qui circule dans le transistor n'est plus du tout fonction de la tension S-D. C'est le phénomène de saturation du MOS.
+
+\begin{center} \includegraphics[scale=0.25]{images/mos-inversion-fort.png} \end{center}
+
+Ce dispositif peut être considéré comme un "modulateur" de courant, ou comme un interrupteur commandé par le signal appliqué sur sa grille.
+
+La valeur de la tension de seuil $V_{th}$ est contrôlable lors de la fabrication du dispositif.
+\begin{itemize}
+        \item Transistor à \textbf{enrichissement} : Au repos il n'y a pas de canal, il faut le créé avec une tension positive
+        \item Transistor à \textbf{déplétion} : Au repos il y a déjà un canal, il faut appliquer une tension négative pour couper le courant dans le transistor
+\end{itemize}
+Dans l'analyse faite ici, nous ne considérons que des transistors à \textbf{enrichissement}.
+
+\subsection{Analyse du fonctionnement}
+
+\begin{itemize}
+        \item Pour le NMOS, le courant est formé d'électrons se déplaçant de la source vers le drain
+        \item Pour le PMOS, le courant est formé de trous se déplaçant de la source vers le drain
+\end{itemize}
+
+C'est un dispositif symétrique, mais on l'utilise de manière asymétrique en définissant la source et le drain en fonction du sens du courant $I_D$. Toutes les tensions sont données par rapport au substrat $V_B = 0$ par exemple
+
+\begin{center} \includegraphics[scale=0.3]{images/mos-repere.png} \end{center}
+
+La différence de potentiel S-D va se répartir tout au long du canal
+
+\subsubsection{Calcul des charges dans le canal}
+
+Puisque $V_c$ varie selon $y$, la différence de potnetiel appliquée au travers de l'oxyde (entre grille et canal), varie aussi, ainsi que la charge $Q_c(y)$ induite qui produit le canal :
+$$Q_c(y) = \int_0^{x_c} -qn(x,y) \: dx$$
+($x_c$ est la profondeur du canal à l'abscisse $y$)
+
+\begin{minipage}[c]{0.5\textwidth}
+\begin{center} \includegraphics[scale=0.3]{images/mos-x-y.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+La structure selon $x$ correspond à une diode bloquée, il n'y a donc pas de composante verticale du courant.
+
+\medskip
+
+Le bilan des charges à l'abscisse $y$ est la somme des charges $Q_c$ induites dans le canal et des charges $Q_D$ ionisées dans la zone de déplétion. (Pas de charge dans le zone P quasi-neutre et reliée à la masse, car pas de courant selon $x$)
+\end{minipage}
+
+Charge totale en fonction de $y$ :
+$$Q_G(y) = -Q_T(y) - Q_{ox} = -(Q_c(y) + Q_D(y)) - Q_{ox}$$
+où $Q_G$ est la charge sur la grille, $Q_{ox}$ représente les charges parasites à l'interface oxyde-silicium, et $Q_T$ est la charge dans le semi-conducteur.
+
+
+
 \end{document}
