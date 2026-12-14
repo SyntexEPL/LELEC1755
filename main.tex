@@ -2374,6 +2374,69 @@ Charge totale en fonction de $y$ :
 $$Q_G(y) = -Q_T(y) - Q_{ox} = -(Q_c(y) + Q_D(y)) - Q_{ox}$$
 où $Q_G$ est la charge sur la grille, $Q_{ox}$ représente les charges parasites à l'interface oxyde-silicium, et $Q_T$ est la charge dans le semi-conducteur.
 
+\begin{minipage}[c]{0.45\textwidth}
+\begin{center} \includegraphics[scale=0.35]{images/mos-kirchoff.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.5\textwidth}
+La loi de Kirchoff permet d'exprimer la répartition des tensions sur la structure
+$$V_G - \phi_{ms} = \psi(y) + V_{ox}(y)$$
+où $\psi(y)$ est le potentiel à la surface sous l'oxyde, $V_{ox}$ est la chute de tension sur l'oxyde, et $\phi_{ms}$ est la différence de niveau de Fermi entre le métal de grille et le substrat semi-conducteur dopé.
+\end{minipage}
+
+La loi de Gauss exprime quel a composante verticale du champ appliqué équilibre ces charges :
+$$-\epsilon_{ox} E_x(y) = Q_T(y) + Q_{ox}$$
+avec $\epsilon_{ox} = 0.34\: pF/cm$, la permittivité diélectrique de l'oxyde
+
+Ce champ dépend également du potentiel électrique appliqué à travers l'oxyde
+$$E_x(y) = V_{ox}(y) / e_{ox}$$
+
+On introduit 
+\begin{itemize}
+\item $V_{FB} = \phi_ms - Q_{ox}/C_{ox}$ (le flat-band voltage), la tension à appliquer sur la grille pour compenser ces charges et avoir $0\: V$ de chute de tension sur le semi-conducteur
+\item $C_{ox} = \epsilon_{ox}/e_{ox}$ la capacité de l'oxyde par unité de surface
+\end{itemize}
+On obtient
+$$Q_T(y) = -C_{ox}(V_G - \psi(y) - V_{FB}) = Q_c(y) + Q_D(y)$$
+
+Dans le substrat P, les impuretés ionisées sont en équilibre avec les porteurs p libres : $p(x,y) \approx N_A$, la charge totale est nulle.
+
+Dans la zone de dépletion, on suppose $p(x,y) \approx 0$, la charge d'espace est donc
+$$-q N_a$$
+en considérant que les majoritaires et les minoritaires sont négligeables.
+
+$$Q_D(y) = \int\limits_\text{zone transition} -qN_A \: dx = -qN_A x_d(y)$$
+avec $x_d(y)$ la profondeur de la zone de transition à l'abscisse $y$. Si on prend un dopage homogène, on trouve :
+$$x_d = \sqrt{\frac{2\epsilon_s \psi}{qN_A}} \quad \Rightarrow \quad Q_D(\psi) = -\sqrt{2\epsilon_s qN_A \psi}$$
+Si le substrat est non-homogène, on peut approximer l'expression en la linéarisant autour d'une valeur de référence $\psi_T$ de la tension appliquée :
+$$Q_D(\psi) = Q_D(\psi_T) - \delta C_{ox}(\psi - \psi_T) \qquad ; \qquad \delta = \left.\frac{-1}{C_{ox}}\frac{dQ_D}{d\psi}\right|_{\psi=\psi_T}$$
+
+$Q_c$ doit être égale à l'intégrale des charges dans le canal :
+$$Q_c(y) = \int\limits_\text{canal} -qn(x,y) \: dx$$
+Ces charges sont les minoritaires induits par le potentiel local, leur concentration croit comme l'exponentielle du potentiel sous la grille. On fait pour hypothèse qu'il n'y a que 2 comportements à considérer (et qu'on passe rapidement de l'un à l'autre) :
+\begin{itemize}
+        \item \textbf{Faible inversion} : La concentration des minoritaires est négligeable : $n=0 \quad \Rightarrow$ il n'y a pas de canal
+        \item \textbf{Forte inversion} : La concentration des minoritaires est comparable au dopage initial : $n = N_A \quad \Rightarrow$ il y a un canal
+\end{itemize}
+
+Le semi-conducteur est à l'\textbf{équilibre} quand la tension à chacune des diodes est nulles (même si la tension de grille ne l'est pas), càd quand il n'y a aucun courant.
+
+\medskip
+
+Dans le substrat P, la concentration des majoritaires et minoritaires vaut
+$$p_{B0} = n_ie^{-\frac{\phi_{FP}}{\phi_T}} \qquad ; \qquad n_{B0} = \frac{n_i^2}{p_{PB}} = n_i e^{\frac{\phi_{FP}}{\phi_T}} \qquad ; \qquad \phi_{FP} = -\phi_T \ln\frac{N_A}{n_i}$$
+
+\textbf{À l'équilibre}, la concentration en électrons vaut $n_{S0}(y)$. Il a forte inversion à la surface dès que cette concentration d'électrons est au moins égale à $p_{B0}$.
+
+$$n_{S0}(y) = n_{B0}e^{\frac{\psi(y)}{\phi_T}} \geq p_{B0} = n_{B0} e^{-\frac{2\phi_{FP}}{\phi_T}} = N_A$$
+Il faut donc $\psi(y) \geq -2\phi_{FP}$
+
+\textbf{Hors équilibre}, on a une tension $V_C(y)$ appliqué au canal par le monde extérieur. La concentration de minoritaires en surface vaut alors :
+$$n_s(y) = n_{B0} e^{\frac{\psi(y) - V_c(y)}{\phi_T}}$$
+
+La condition de forte inversion va donc varier le long du canal :
+$$\psi(y) \geq V_C(y) - 2\phi_{FP}$$
+
 
 
 \end{document}
