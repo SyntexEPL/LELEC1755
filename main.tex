@@ -1474,8 +1474,10 @@ avec $V_g$ le gap d'énergie caractéristique du matériau
 
 \medskip
 
-La statistique de Boltzman exprime que la probabilité d'émission des porteurs :
-$$\text{Probabilité} = K \exp{\left(\frac{-qV_g}{kT}\right)} = K \exp{\left(\frac{-V_g}{\phi_T}\right)}$$
+La statistique de Fermi-Dirac donne la probabilitée qu'un état d'énergie $E$ soit occupé :
+$$\frac{1}{1 + \exp\left(\frac{E - E_F}{kT}\right)}$$
+si $E - E_F >> kT$, on l'approxime par la statistique de Boltzman :
+$$\exp{\left(\frac{E_F-E}{kT}\right)}$$
 
 Le \textbf{taux de recombinaison} $R$ en paires électrons-trous par seconde et par mètre cube, dépend du nombre de porteurs libres présents.
 
@@ -1538,7 +1540,7 @@ C'est comme ca que les LEDs fonctionnent.
         
         Niveau de Fermi dans un semi-conducteur non dopé à l'équilibre. $E_i \approx E_g/2$
 
-        \item $\phi_F$ : Potentiel de Fermi
+        \item $\phi_F = (E_F - E_i)/q$ : Potentiel de Fermi
         
         Écart de potentiel entre $E_F$ et $E_i$
 \end{itemize}
@@ -1574,13 +1576,13 @@ $$\phi_{FN} = \phi_T \ln\left(\frac{N_D}{n_i}\right) \qquad ; \qquad \phi_{FP} =
 
 \subsubsection{Équation de Poisson}
 
-Dans un semiconducteur, la charge locale ou charge d'espace $\phi(x)$ est la différence entre les contributions des trous et des électrons en excès par rapport à l'équilibre
+Dans un semiconducteur, la charge locale ou charge d'espace $\rho(x)$ est la différence entre les contributions des trous et des électrons en excès par rapport à l'équilibre
 
 $$\rho(x) = q[p(x) - n(x) - N_A + N_D]$$
 
 L'équation de Poisson permet de calculer le potentiel $\phi$ en fonction de la charge électrique
 
-$$\boxed{\frac{d^2 \phi(x)}{dx^2} = -\frac{\rho(x)}{e_s}}$$
+$$\boxed{\frac{d^2 \phi(x)}{dx^2} = -\frac{\rho(x)}{\epsilon_s}}$$
 où $\epsilon_s$ est la permittivité diélectrique du matériau ($1 pF/cm$ pour le silicium)
 
 $$E(x) = -\frac{d\phi(x)}{dx} = \frac{1}{\epsilon_s} \int^x \rho(x) \: dx$$
@@ -2437,6 +2439,48 @@ $$n_s(y) = n_{B0} e^{\frac{\psi(y) - V_c(y)}{\phi_T}}$$
 La condition de forte inversion va donc varier le long du canal :
 $$\psi(y) \geq V_C(y) - 2\phi_{FP}$$
 
+Au-delà de la forte inversion, $n'(x,y)$ est proportionnel à $e^\psi$. On garde la valeur de forte inversion comme approximation du potentiel (sur toute la profondeur du canal, pour $0 < x < x_c$) :
+$$\psi(y) \approx V_c(y) - 2\phi_{FP}$$
+
+Le canal est donc considéré comme une zone quasi-eutre N par rapport au substrat P
+
+La valeur $2\phi_{FP}$ prend le rôle du $\phi_0$ de la diode correspondante. La charge mobile en forte inversion vaut :
+\begin{flalign*}
+Q_c(y) &= Q_T(y) - Q_D(y)\\
+&= - C_{ox}(V_G - V_c(y) + 2\phi_{FP} - V_{FB}) - (Q_D(2\phi_{FP}) - \delta C_{ox} V_c(y))\\
+&= - C_{ox}\left[V_G - \left(V_{FB} - 2\phi_{FP} - \frac{Q_D(2\phi_{FP})}{C_{ox}}\right) - (1 + \delta) V_c(y)\right]\\
+\Rightarrow Q_c(V_c) &= - C_{ox} (V_G - V_{T0} - \lambda V_c)
+\end{flalign*}
+
+$V_{T0}$ est la tension de seuil, la tension qui produira l'inversion à l'équilibre (dans l'ordre de $0.5\: V$ à $0.9\:V$)
+
+Le facteur $\lambda = 1 + \delta$ traduit de l'effet de la polarisation par rapport au substrat
+
+\begin{center} \includegraphics[scale=0.25]{images/mos-qc.png} \end{center}
+
+
+\subsubsection{Calcul du courant}
+
+L'expression du courant selon l'axe $y$ s'écrit :
+$$J_{ny}(x,y) = q\mu_n \left[-n(x,y)\frac{d\psi(x,y)}{dy} + \phi_T \frac{dn(x,y)}{dy}\right]$$
+$$n(x,y) = n_{B0}e^{\frac{\psi(x,y) - V_c(x,y)}{\phi_T}} \qquad ; \qquad \frac{dn(x,y)}{dy} = \frac{1}{\phi_T}n(x,y)\left[\frac{d\psi(x,y)}{dy} - \frac{dV_c(x,y)}{dy}\right]$$
+$$\Rightarrow J_{ny}(x,y) = -q\mu_n\left[n(x,y)\frac{dV_c(x,y)}{dy}\right]$$
+Avec un raisonnement similaire, on trouve le courant selon l'axe $x$ :
+$$J_{nx}(x,y) = q\mu_n\left[-n(x,y)\frac{dV(x,y)}{dx} + \phi_T \frac{dn(x,y)}{dx}\right] = -q\mu_n\left[n(x,y)\frac{dV_c(x,y)}{dx}\right]$$
+
+Ce courant est nul car la diode est bloquée, on a donc $\frac{V_c(x,y)}{dx} = 0 \Rightarrow V_c(x,y) = V_c(y)$
+$$\Rightarrow J_{ny}(x,y) = -q\mu_n \left[n(x,y)\frac{dV_c(y)}{dy}\right]$$
+
+On suppose que, en tout endroit $y$ du canal, tous les porteurs $Q_c(y)$ se déplacent à la même vitesse. On sait également que le courant est forcément cosntant le long du canal.
+
+$$I_D = W\int_0^{x_c} J_{ny}(x,y)\: dx = W\mu_n\left(\int_0^{x_c} - qn(x,y)\: dx\right) \frac{dV_c(y)}{dy}$$
+
+L'intégrale correspond à la charge mobile dans le canal, on l'approxime par $Q_c(V_c)$ :
+$$I_D = W \mu_n Q_c(V_c)\frac{dV_c(y)}{dy}$$
+
+On intègre le courant tout au long du canal
+$$\int_0^L I_D\: dy = W \mu_n \int_0^L Q_c(V_c)\: dV_c(y) \quad \Rightarrow \quad I_D\int_0^L \: dy = I_D L = W \mu_n\int_{V_S}^{V_D} Q_c(V_c)\: dV_c$$
+$$\Rightarrow \boxed{I_D = \mu_n \frac{W}{L} \int_{V_S}^{V_D}Q_c(V_c)\: dV_c}$$
 
 
 \end{document}
