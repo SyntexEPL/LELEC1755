@@ -2294,7 +2294,7 @@ $$C_E = \frac{dq_E}{dV_{BE}} \qquad ; \qquad C_C = \frac{dq_C}{dV_{BC}}$$
 \begin{center} \includegraphics[scale=0.3]{images/bipolaire-pnp.png} \end{center}
 
 
-
+\break
 \section{MOS}
 
 Le transistor MOS exploite le déplacement d'un seul type de porteurs, des électrons pour le NMOS et des trous pour le PMOS, entre la source et le drain.
@@ -2480,6 +2480,105 @@ $$I_D = W \mu_n Q_c(V_c)\frac{dV_c(y)}{dy}$$
 On intègre le courant tout au long du canal
 $$\int_0^L I_D\: dy = W \mu_n \int_0^L Q_c(V_c)\: dV_c(y) \quad \Rightarrow \quad I_D\int_0^L \: dy = I_D L = W \mu_n\int_{V_S}^{V_D} Q_c(V_c)\: dV_c$$
 $$\Rightarrow \boxed{I_D = \mu_n \frac{W}{L} \int_{V_S}^{V_D}Q_c(V_c)\: dV_c}$$
+
+\medskip
+
+\textbf{Non saturé} :
+
+On garde la condition de forte inversion tout au long du canal et l'approximation linéaire de la charge :
+$$Q_c(V_c) = -C_{ox}(V_G - V_{T0} \lambda V_c)$$
+
+On peut tout exprimer en fonction de la tension de seuil locale :
+$$V_T = V_{T0} + \lambda V_c$$
+On définit $V_{TS} = V_{T0} + \lambda V_S$ et $V_{TD} = V_{T0} + \lambda V_D$
+
+\begin{itemize}
+        \item Il y a du courant dans le canal si $V_G > V_{TS}$
+        \item On est en non saturation si $V_G > V_{TD}$
+\end{itemize}
+
+L'expression générale du courant est :
+$$I_D = \mu_n C_{ox} \frac{W}{L} \int_{V_S}^{V_D} [V_G - V_T(V_c)] \: dV_c$$
+
+En linéarisant ($V_G - V_T(V_c) \Rightarrow V_G - V_{T0} - \lambda V_c$), on obtient
+$$\boxed{I_D = \beta \frac{W}{L}\left[(V_G - V_{TS}) + (V_G - V_{TD})\right]\left[V_D - V_S\right]}$$
+
+\medskip
+
+\textbf{Saturé} :
+
+Si $V_G < V_{TD}$, il n'y a plus de canal au niveau du drain, mais le courant se conserve, il garde la valeur pour $V_D = V_{Dsat}$ :
+$$V_{Dsat} = \frac{V_G - V_{TD}}{\lambda}$$
+On trouve donc
+$$\boxed{I_D = \beta \frac{W}{L} \frac{(V_G - V_{TS})^2}{\lambda}}$$
+avec $\beta = \frac{1}{2}\mu_n C_{ox}$
+
+\begin{center} \includegraphics[scale=0.25]{images/mos-courbe.png} \end{center}
+
+
+\subsubsection{Limites et imperfections}
+
+\textbf{Paramètres et technologie}
+
+\begin{itemize}
+        \item $V_{T0}$ : Directement contrôlé par le dopage
+        \item $\mu_n$ : Influencé par ce dopage
+        \item $C_{ox}$ : Dépend de l'épaisseur d'oxyde (on essaye de la réduire)
+        \item $\lambda$ : Dépend des dimensions du transistor, surtout si $L$ est petit
+\end{itemize}
+
+\textbf{Pente en saturation}
+
+$I_D$ ne reste pas constant en saturation, il continue d'augmenter avec $V_{DS}$. La modélisation est similaire à celle de l'effet Early :
+$$I_D = \left[1 + \frac{V_D - V_{Dsat}}{V_A}\right]\left[\beta \frac{W}{L}\frac{(V_G - V_{TS})^2}{\lambda}\right]$$
+
+\medskip
+
+Pour des petites dimensions, il est nécessaire de faire une analyse à $2$ dimensions
+
+\medskip
+
+Si $V_T < V_{T0}$, il y a quand même un peu de courant
+
+\medskip
+
+Si $V_G >> V_{TS}$, il faut corriger la mobilité (qui va diminuer) :
+$$\mu_n' = \frac{\mu_n}{1 + \theta(V_G - V_{TS})}$$
+
+\subsubsection{Comportement dynamique}
+
+On se contentera d'un modèle quasi-statique (les charges et courant ne dépendent du temps que via les tensions)
+
+\medskip
+
+\textbf{Basse fréquence : conductance}
+
+$$I_D \approx I_{Do}(V_{Go}, V_{Do}) + \frac{\partial I_D}{\partial V_G} v_G + \frac{\partial I_D}{\partial V_D} v_D$$
+$$g_m = \frac{\partial I_D}{\partial V_G} = 2\frac{I_{Do}}{V_G - V_{TS}} \qquad ; \qquad g_d = \frac{\partial I_D}{\partial V_D} \approx \frac{I_D}{V_A}$$
+$g_m$ est la transconductance, et $g_d$ est la conductance de sortie
+
+\medskip
+
+\textbf{Moyenne à haute fréquence : capacités}
+
+\begin{center} \includegraphics[scale=0.35]{images/mos-capa.png} \end{center}
+
+À $V_{DS} = 0$ : Toutes les charges sont symétriques entre source et drain. Cela correspond à des couplages capacitifs :
+$$C_{GS} = C_{GD} = WLC_{ox}/2$$
+
+Quand $V_{DS}$ devient supérieur à $V_{Dsat}$, $C_{GS}$ tend vers $2WLC_{ox}/3$ et $C_{GD}$ vers $0$
+
+\medskip
+
+\textbf{Modèle petit-signal complet} :
+\begin{center} \includegraphics[scale=0.4]{images/mos-petit-signal.png} \end{center}
+
+
+\subsection{PMOS}
+
+\begin{center} \includegraphics[scale=0.3]{images/pmos.png} \end{center}
+
+Le canal est formé de trous, et se forme pour une tension de grille inférieure à un seuil donné. Le substrat doit être à la tension la plus positive.
 
 
 \end{document}
