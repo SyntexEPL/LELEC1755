@@ -1474,7 +1474,7 @@ avec $V_g$ le gap d'énergie caractéristique du matériau
 
 \medskip
 
-La statistique de Fermi-Dirac donne la probabilitée qu'un état d'énergie $E$ soit occupé :
+La statistique de Fermi-Dirac donne la probabilitée qu'un état d'énergie $E$ soit occupé (ou la proportion d'états occupés dans un voisinage proche de $E$) :
 $$\frac{1}{1 + \exp\left(\frac{E - E_F}{kT}\right)}$$
 si $E - E_F >> kT$, on l'approxime par la statistique de Boltzman :
 $$\exp{\left(\frac{E_F-E}{kT}\right)}$$
@@ -1675,7 +1675,7 @@ On limite notre étude au cas d'un dopage abrupt (passe de $-N_A$ à $N_D$ en $0
 On se base sur deux hypothèses :
 \begin{itemize}
         \item Toutes les impuretés sont ionisées ($N_{D^+} = N_D$ et $N_{A^-} = N_A$)
-        \item Les semiconducteurs sont non-dégénérés, la fonction de distribution de Maxwell-Boltzmann s'applique
+        \item Les semiconducteurs sont non-dégénérés, le niveau de Fermi reste assez en dessous de la bande de conduction pour que la fonction de distribution de Maxwell-Boltzmann s'applique
 \end{itemize}
 
 \subsection{Potentiel de contact}
@@ -1749,7 +1749,7 @@ $$\phi(x) = \begin{cases}
 
 \begin{center} \includegraphics[scale=0.25]{images/poisson-ana.png} \end{center}
 
-La continuité du champ et du potentiel électrostatique est assurée aux points $-l_{p0}$ et $l_{n0}$, dont on ne connait pas encore la valeur. En imposant la condition de continuité du champ et du potentiel à la jonction matallurgique $x=0$, on obtiet
+La continuité du champ et du potentiel électrostatique est assurée aux points $-l_{p0}$ et $l_{n0}$, dont on ne connait pas encore la valeur. En imposant la condition de continuité du champ et du potentiel à la jonction matallurgique $x=0$, on obtient
 $$N_A l_{p0} = N_D l_{n0}$$
 $$\frac{q}{2\epsilon_s}\left(N_A l_{p0}^2 + N_Dl_{n0}^2\right) = \phi_{n0} - \phi_{p0} = \phi_0$$
 On trouve donc
@@ -1834,11 +1834,11 @@ Les répartitions $p_n(x)$ et $n_p(x)$ dépendent de $V$ et de la durée de vie 
         La densité totale de courant au point $l_n$ est donnée par
         $$J = J_n(l_n) + J_p(l_n) = J_n(-l_p) + J_p(l_n) + q\int_{-l_p}^{l_n} U_n(x) \: dx$$
 
-        On fait l'approximation suivante (qui est notre équivalente à notre hypothèse) :
+        On fait l'approximation suivante (qui est équivalente à notre hypothèse) :
         $$J = J_n(-l_p) + J_p(l_n)$$
 \end{enumerate}
 
-Le calcul de $J$ est possible, soit en admettant l'hypothèse 6, soit en calculant l'intégrale du teux de recombinaison. Les deux cas seront considérés par la suite.
+Le calcul de $J$ est possible, soit en admettant l'hypothèse 6, soit en calculant l'intégrale du taux de recombinaison. Les deux cas seront considérés par la suite.
 
 
 \subsubsection{Calcul de la relation courant-tension en régime permanent}
@@ -1852,7 +1852,7 @@ On a donc
 $$D_p \frac{d^2 p_n}{dx^2} - \frac{p_n - p_{n0}}{\tau_p} = 0$$
 
 Cette équation admet pour intégrale générale
-$$p_n(x) = p_{n0} + A e^{-x/Lp} + B e^{x/Lp} \qquad ; \qquad L_p = \sqrt{D_p \tau_p}$$
+$$p_n(x) = p_{n0} + A e^{-x/L_p} + B e^{x/L_p} \qquad ; \qquad L_p = \sqrt{D_p \tau_p}$$
 
 Les constantes $A$ et $B$ sont déterminées par les conditions aux limites :
 \begin{itemize}
@@ -1883,7 +1883,7 @@ On peut obtenir l'expression de la densité de courant des porteurs majoritaires
 
 \medskip
 
-Pour se rapprocher du cas de la diode idéale ($J = 0$ pour $V < 0$), on chereche à réduire $J_s$, il faut donc :
+Pour se rapprocher du cas de la diode idéale ($J = 0$ pour $V < 0$), on cherche à réduire $J_s$, il faut donc :
 \begin{itemize}
         \item Utiliser un semiconducteur ayant un $n_i$ faible
         \item Fabriquer le dispositif de manière à obtenir $\tau_p$ et $\tau_n$ aussi grand que possible
@@ -2106,7 +2106,7 @@ Le calcul du courant $J_{nB}$ considère uniquement le terme de diffusion, la zo
 $$J_{nB} = q\cdot \mu_n \cdot \phi_T\cdot \frac{dn'}{dx}$$
 
 Dans le cas d'un profil de base homogène, cette pente se calcule à partir des concentrations aux extrémités en supposant le profil triangulaire de pente constante :
-$$J_{nB} = q\mu_n \phi_T \frac{n_{P0}}{w_B}\left[e^{\frac{-V_{EB}}{\phi_T}} - 1\right] \quad \Rightarrow \quad A J_{nB} = \frac{Q_{nB0}}{\tau_T}\left[e^{\frac{-V_{EB}}{\phi_T}} - 1\right]$$
+$$J_{nB} = -q\mu_n \phi_T \frac{n_{P0}}{w_B}\left[e^{\frac{-V_{EB}}{\phi_T}} - 1\right] \quad \Rightarrow \quad A J_{nB} = \frac{Q_{nB0}}{\tau_T}\left[e^{\frac{-V_{EB}}{\phi_T}} - 1\right]$$
 
 Le courant $J_{pE}$ se calcul sur base de la diffusion de l'excès de minoritaires dans la zone quasi-neutre d'émetteur, on a comme dans la diode :
 $$J_{pE} = -q\mu_{pE}\phi_T\frac{dp_{E}'}{dx} = -\frac{q\mu_{pE}\phi_Tp_{E0}}{w_E}\left(e^{\frac{V_{BE}}{\phi_T}} - 1\right)$$
@@ -2355,7 +2355,7 @@ La différence de potentiel S-D va se répartir tout au long du canal
 
 \subsubsection{Calcul des charges dans le canal}
 
-Puisque $V_c$ varie selon $y$, la différence de potnetiel appliquée au travers de l'oxyde (entre grille et canal), varie aussi, ainsi que la charge $Q_c(y)$ induite qui produit le canal :
+Puisque $V_c$ varie selon $y$, la différence de potentiel appliquée au travers de l'oxyde (entre grille et canal), varie aussi, ainsi que la charge $Q_c(y)$ induite qui produit le canal :
 $$Q_c(y) = \int_0^{x_c} -qn(x,y) \: dx$$
 ($x_c$ est la profondeur du canal à l'abscisse $y$)
 
@@ -2488,6 +2488,8 @@ $$\Rightarrow \boxed{I_D = \mu_n \frac{W}{L} \int_{V_S}^{V_D}Q_c(V_c)\: dV_c}$$
 On garde la condition de forte inversion tout au long du canal et l'approximation linéaire de la charge :
 $$Q_c(V_c) = -C_{ox}(V_G - V_{T0} \lambda V_c)$$
 
+\begin{center} \includegraphics[scale=0.3]{images/mos-non-sature-diagramme.png} \end{center}
+
 On peut tout exprimer en fonction de la tension de seuil locale :
 $$V_T = V_{T0} + \lambda V_c$$
 On définit $V_{TS} = V_{T0} + \lambda V_S$ et $V_{TD} = V_{T0} + \lambda V_D$
@@ -2513,8 +2515,13 @@ On trouve donc
 $$\boxed{I_D = \beta \frac{W}{L} \frac{(V_G - V_{TS})^2}{\lambda}}$$
 avec $\beta = \frac{1}{2}\mu_n C_{ox}$
 
+\begin{minipage}[c]{0.45\textwidth}
+\begin{center} \includegraphics[scale=0.25]{images/mos-sature-diagramme.png} \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.5\textwidth}
 \begin{center} \includegraphics[scale=0.25]{images/mos-courbe.png} \end{center}
-
+\end{minipage}
 
 \subsubsection{Limites et imperfections}
 
