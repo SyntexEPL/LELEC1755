@@ -2313,7 +2313,7 @@ Les zones source et drain devront toujours être isolées du substrat, on a donc
 
 \begin{center} \includegraphics[scale=0.25]{images/mos-accumulation.png} \end{center}
 
-Pour une tension $V_G$ suffisamment négative, les porteus libres majoritaires sous la grille (des trous pour le nmos), sont attirés par le champ électrique. Il y a renforcement du type P entre la source et le drain qui restent donc bien isolées.
+Pour une tension $V_G$ suffisamment négative, les porteurs libres majoritaires sous la grille (des trous pour le nmos), sont attirés par le champ électrique. Il y a renforcement du type P entre la source et le drain qui restent donc bien isolées.
 
 \subsubsection{Déplétion}
 
@@ -2385,7 +2385,7 @@ $$V_G - \phi_{ms} = \psi(y) + V_{ox}(y)$$
 où $\psi(y)$ est le potentiel à la surface sous l'oxyde, $V_{ox}$ est la chute de tension sur l'oxyde, et $\phi_{ms}$ est la différence de niveau de Fermi entre le métal de grille et le substrat semi-conducteur dopé.
 \end{minipage}
 
-La loi de Gauss exprime quel a composante verticale du champ appliqué équilibre ces charges :
+La loi de Gauss exprime que la composante verticale du champ appliqué équilibre ces charges :
 $$-\epsilon_{ox} E_x(y) = Q_T(y) + Q_{ox}$$
 avec $\epsilon_{ox} = 0.34\: pF/cm$, la permittivité diélectrique de l'oxyde
 
@@ -2394,7 +2394,7 @@ $$E_x(y) = V_{ox}(y) / e_{ox}$$
 
 On introduit 
 \begin{itemize}
-\item $V_{FB} = \phi_ms - Q_{ox}/C_{ox}$ (le flat-band voltage), la tension à appliquer sur la grille pour compenser ces charges et avoir $0\: V$ de chute de tension sur le semi-conducteur
+\item $V_{FB} = \phi_{ms} - Q_{ox}/C_{ox}$ (le flat-band voltage), la tension à appliquer sur la grille pour compenser ces charges et avoir $0\: V$ de chute de tension sur le semi-conducteur
 \item $C_{ox} = \epsilon_{ox}/e_{ox}$ la capacité de l'oxyde par unité de surface
 \end{itemize}
 On obtient
@@ -2446,7 +2446,7 @@ Le canal est donc considéré comme une zone quasi-eutre N par rapport au substr
 La valeur $2\phi_{FP}$ prend le rôle du $\phi_0$ de la diode correspondante. La charge mobile en forte inversion vaut :
 \begin{flalign*}
 Q_c(y) &= Q_T(y) - Q_D(y)\\
-&= - C_{ox}(V_G - V_c(y) + 2\phi_{FP} - V_{FB}) - (Q_D(2\phi_{FP}) - \delta C_{ox} V_c(y))\\
+&= - C_{ox}(V_G - V_c(y) + 2\phi_{FP} - V_{FB}) - \underbrace{(Q_D(2\phi_{FP}) - \delta C_{ox} V_c(y))}_\text{Taylor de $Q_D(\psi)$}\\
 &= - C_{ox}\left[V_G - \left(V_{FB} - 2\phi_{FP} - \frac{Q_D(2\phi_{FP})}{C_{ox}}\right) - (1 + \delta) V_c(y)\right]\\
 \Rightarrow Q_c(V_c) &= - C_{ox} (V_G - V_{T0} - \lambda V_c)
 \end{flalign*}
@@ -2486,7 +2486,7 @@ $$\Rightarrow \boxed{I_D = \mu_n \frac{W}{L} \int_{V_S}^{V_D}Q_c(V_c)\: dV_c}$$
 \textbf{Non saturé} :
 
 On garde la condition de forte inversion tout au long du canal et l'approximation linéaire de la charge :
-$$Q_c(V_c) = -C_{ox}(V_G - V_{T0} \lambda V_c)$$
+$$Q_c(V_c) = -C_{ox}(V_G - V_{T0} - \lambda V_c)$$
 
 \begin{center} \includegraphics[scale=0.3]{images/mos-non-sature-diagramme.png} \end{center}
 
@@ -2501,8 +2501,6 @@ On définit $V_{TS} = V_{T0} + \lambda V_S$ et $V_{TD} = V_{T0} + \lambda V_D$
 
 L'expression générale du courant est :
 $$I_D = \mu_n C_{ox} \frac{W}{L} \int_{V_S}^{V_D} [V_G - V_T(V_c)] \: dV_c$$
-
-En linéarisant ($V_G - V_T(V_c) \Rightarrow V_G - V_{T0} - \lambda V_c$), on obtient
 $$\boxed{I_D = \beta \frac{W}{L}\left[(V_G - V_{TS}) + (V_G - V_{TD})\right]\left[V_D - V_S\right]}$$
 
 \medskip
@@ -2510,7 +2508,7 @@ $$\boxed{I_D = \beta \frac{W}{L}\left[(V_G - V_{TS}) + (V_G - V_{TD})\right]\lef
 \textbf{Saturé} :
 
 Si $V_G < V_{TD}$, il n'y a plus de canal au niveau du drain, mais le courant se conserve, il garde la valeur pour $V_D = V_{Dsat}$ :
-$$V_{Dsat} = \frac{V_G - V_{TD}}{\lambda}$$
+$$V_{Dsat} = \frac{V_G - V_{T0}}{\lambda}$$
 On trouve donc
 $$\boxed{I_D = \beta \frac{W}{L} \frac{(V_G - V_{TS})^2}{\lambda}}$$
 avec $\beta = \frac{1}{2}\mu_n C_{ox}$
@@ -2523,7 +2521,7 @@ avec $\beta = \frac{1}{2}\mu_n C_{ox}$
 \begin{center} \includegraphics[scale=0.25]{images/mos-courbe.png} \end{center}
 \end{minipage}
 
-\subsubsection{Limites et imperfections}
+\subsection{Limites et imperfections}
 
 \textbf{Paramètres et technologie}
 
@@ -2552,7 +2550,7 @@ Si $V_T < V_{T0}$, il y a quand même un peu de courant
 Si $V_G >> V_{TS}$, il faut corriger la mobilité (qui va diminuer) :
 $$\mu_n' = \frac{\mu_n}{1 + \theta(V_G - V_{TS})}$$
 
-\subsubsection{Comportement dynamique}
+\subsection{Comportement dynamique}
 
 On se contentera d'un modèle quasi-statique (les charges et courant ne dépendent du temps que via les tensions)
 
