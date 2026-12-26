@@ -1998,7 +1998,7 @@ Les relations suivantes sont valables pour une jonction abrupte :
 $$l_p = \sqrt{\frac{2\epsilon_s}{q}(\phi_0 - V) \frac{N_D}{N_A(N_A + N_D)}} \qquad ; \qquad l_n = \sqrt{\frac{2\epsilon_s}{q}(\phi_0 - V)\frac{N_A}{N_D(N_A + N_D)}}$$
 
 Représentons par $Q_j$ la charge d'espace présente de chaque côté de la jonction métallurgique. L'approximation de déplétion pour une jonction abrupte de surface $A$ donne
-$$Q_j = A_q N_D l_n = AqN_A l_p$$
+$$Q_j = Aq N_D l_n = AqN_A l_p$$
 
 Une augmentation $\Delta V$ de la tension entraîne une réduction $\Delta Q_j$ de la charge d'espace. On définit la capacité de la zone de transition par
 $$C_T = \lim\limits_{\Delta V \rightarrow 0}\left|\frac{\Delta Q_j}{\Delta V}\right| = \left|\frac{dQ_j}{dV}\right|$$
@@ -2013,7 +2013,7 @@ $$C_T = \frac{AK_a}{\sqrt{\phi_0 - V}} = \frac{A\epsilon_s}{l_n + l_p}$$
 Pour un profil de dopage linéaire, on trouve
 $$C_T = \frac{AK_1}{(\phi_0 - V)^{1/3}} = \frac{A\epsilon_s}{l_n + l_p}$$
 
-\subsubsection{Capacité de diffusion dune jonction abrupte}
+\subsubsection{Capacité de diffusion d'une jonction abrupte}
 
 Une analyse quasi-statique n'est plus valable, la calcul de la capacité de diffusion demande une analyse dynamique, qui met en évidence les dépendances vis-à-vis de la fréquence de la tension appliquée. Une analyse simplifiée est néanmoins possible.
 
@@ -2157,7 +2157,7 @@ En régime saturé, les 2 jonctions sont passantes
 \begin{center} \includegraphics[scale=0.3]{images/bipolaire-sature.png} \end{center}
 
 On peut analyser ce mode de fonctionnement comme la superposition du régime normal et du régile inverse :
-$$J_{nB} = \frac{1}{A} \left[\underbrace{I_s\left(e^{\frac{-V_{EB}}{\phi_T}} - 1\right)}_{I_F} - \underbrace{I_s\left(e^{\frac{-V_{CB}}{\phi_T}} - 1\right)}_{I_R}\right]$$
+$$J_{nB} = -\frac{1}{A} \left[\underbrace{I_s\left(e^{\frac{-V_{EB}}{\phi_T}} - 1\right)}_{I_F} - \underbrace{I_s\left(e^{\frac{-V_{CB}}{\phi_T}} - 1\right)}_{I_R}\right]$$
 
 \begin{center} \includegraphics[scale=0.35]{images/bipolaire-sature-courant.png} \end{center}
 
@@ -2226,7 +2226,7 @@ $\beta_F$ n'est pas constant pour les faibles courants (recombinaison plus négl
 
 On modélise souvent ces effets par l'ajout de sources parasites :
 \begin{center} \includegraphics[scale=0.25]{images/bipolaire-temperature.png} \end{center}
-Pour du Si, les sources valent typiquement $\partial V_{th} = 4 \: mV/K$ et $\partial I_{th} = 0.01 I_B/K$
+Pour du Si, les sources valent typiquement $\delta V_{th} = 4 \: mV/K$ et $\delta I_{th} = 0.01 I_B/K$
 
 \subsection{Comportement dynamique}
 
@@ -2242,7 +2242,7 @@ Les graphes suivants représentent les profils de charge correspondants, à part
 \begin{center} \includegraphics[scale=0.3]{images/bipolaire-model-charge.png} \end{center}
 
 On a ajouté des courants dynamiques correspondant aux variations des charges dans le temps. Pour calculer ces variations, on utilise une approximation quasi-statique qui consiste à utiliser les expressions statiques des charges calculées précédemment et à dériver leurs variations par rapport aux tensions appliquées :
-$$I = \frac{dQ}{dt} = \frac{dQ(V)}{dt} = \frac{dQ}{dt}\cdot \frac{dV}{dt}$$
+$$I = \frac{dQ}{dt} = \frac{dQ(V)}{dt} = \frac{dQ}{dV}\cdot \frac{dV}{dt}$$
 
 Le fonctionnement des diodes est décrit à partir de leur potentiel interne :
 $$\phi_{0E} = \phi_T \ln\left(\frac{N_{AB}N_{DE}}{n_i^2}\right) \qquad ; \qquad \phi_{0C} = \phi_T \ln\left(\frac{N_{AB}N_{DC}}{n_i^2}\right)$$
@@ -2355,8 +2355,8 @@ La différence de potentiel S-D va se répartir tout au long du canal
 
 \subsubsection{Calcul des charges dans le canal}
 
-Puisque $V_c$ varie selon $y$, la différence de potentiel appliquée au travers de l'oxyde (entre grille et canal), varie aussi, ainsi que la charge $Q_c(y)$ induite qui produit le canal :
-$$Q_c(y) = \int_0^{x_c} -qn(x,y) \: dx$$
+Puisque $V_C$ varie selon $y$, la différence de potentiel appliquée au travers de l'oxyde (entre grille et canal), varie aussi, ainsi que la charge $Q_C(y)$ induite qui produit le canal :
+$$Q_C(y) = \int_0^{x_c} -qn(x,y) \: dx$$
 ($x_c$ est la profondeur du canal à l'abscisse $y$)
 
 \begin{minipage}[c]{0.5\textwidth}
@@ -2368,11 +2368,11 @@ La structure selon $x$ correspond à une diode bloquée, il n'y a donc pas de co
 
 \medskip
 
-Le bilan des charges à l'abscisse $y$ est la somme des charges $Q_c$ induites dans le canal et des charges $Q_D$ ionisées dans la zone de déplétion. (Pas de charge dans le zone P quasi-neutre et reliée à la masse, car pas de courant selon $x$)
+Le bilan des charges à l'abscisse $y$ est la somme des charges $Q_C$ induites dans le canal et des charges $Q_D$ ionisées dans la zone de déplétion. (Pas de charge dans le zone P quasi-neutre et reliée à la masse, car pas de courant selon $x$)
 \end{minipage}
 
 Charge totale en fonction de $y$ :
-$$Q_G(y) = -Q_T(y) - Q_{ox} = -(Q_c(y) + Q_D(y)) - Q_{ox}$$
+$$Q_G(y) = -Q_T(y) - Q_{ox} = -(Q_C(y) + Q_D(y)) - Q_{ox}$$
 où $Q_G$ est la charge sur la grille, $Q_{ox}$ représente les charges parasites à l'interface oxyde-silicium, et $Q_T$ est la charge dans le semi-conducteur.
 
 \begin{minipage}[c]{0.45\textwidth}
@@ -2398,7 +2398,7 @@ On introduit
 \item $C_{ox} = \epsilon_{ox}/e_{ox}$ la capacité de l'oxyde par unité de surface
 \end{itemize}
 On obtient
-$$Q_T(y) = -C_{ox}(V_G - \psi(y) - V_{FB}) = Q_c(y) + Q_D(y)$$
+$$Q_T(y) = -C_{ox}(V_G - \psi(y) - V_{FB}) = Q_C(y) + Q_D(y)$$
 
 Dans le substrat P, les impuretés ionisées sont en équilibre avec les porteurs p libres : $p(x,y) \approx N_A$, la charge totale est nulle.
 
@@ -2412,8 +2412,8 @@ $$x_d = \sqrt{\frac{2\epsilon_s \psi}{qN_A}} \quad \Rightarrow \quad Q_D(\psi) =
 Si le substrat est non-homogène, on peut approximer l'expression en la linéarisant autour d'une valeur de référence $\psi_T$ de la tension appliquée :
 $$Q_D(\psi) = Q_D(\psi_T) - \delta C_{ox}(\psi - \psi_T) \qquad ; \qquad \delta = \left.\frac{-1}{C_{ox}}\frac{dQ_D}{d\psi}\right|_{\psi=\psi_T}$$
 
-$Q_c$ doit être égale à l'intégrale des charges dans le canal :
-$$Q_c(y) = \int\limits_\text{canal} -qn(x,y) \: dx$$
+$Q_C$ doit être égale à l'intégrale des charges dans le canal :
+$$Q_C(y) = \int\limits_\text{canal} -qn(x,y) \: dx$$
 Ces charges sont les minoritaires induits par le potentiel local, leur concentration croit comme l'exponentielle du potentiel sous la grille. On fait pour hypothèse qu'il n'y a que 2 comportements à considérer (et qu'on passe rapidement de l'un à l'autre) :
 \begin{itemize}
         \item \textbf{Faible inversion} : La concentration des minoritaires est négligeable : $n=0 \quad \Rightarrow$ il n'y a pas de canal
@@ -2433,22 +2433,22 @@ $$n_{S0}(y) = n_{B0}e^{\frac{\psi(y)}{\phi_T}} \geq p_{B0} = n_{B0} e^{-\frac{2\
 Il faut donc $\psi(y) \geq -2\phi_{FP}$
 
 \textbf{Hors équilibre}, on a une tension $V_C(y)$ appliqué au canal par le monde extérieur. La concentration de minoritaires en surface vaut alors :
-$$n_s(y) = n_{B0} e^{\frac{\psi(y) - V_c(y)}{\phi_T}}$$
+$$n_s(y) = n_{B0} e^{\frac{\psi(y) - V_C(y)}{\phi_T}}$$
 
 La condition de forte inversion va donc varier le long du canal :
 $$\psi(y) \geq V_C(y) - 2\phi_{FP}$$
 
 Au-delà de la forte inversion, $n'(x,y)$ est proportionnel à $e^\psi$. On garde la valeur de forte inversion comme approximation du potentiel (sur toute la profondeur du canal, pour $0 < x < x_c$) :
-$$\psi(y) \approx V_c(y) - 2\phi_{FP}$$
+$$\psi(y) \approx V_C(y) - 2\phi_{FP}$$
 
 Le canal est donc considéré comme une zone quasi-eutre N par rapport au substrat P
 
 La valeur $2\phi_{FP}$ prend le rôle du $\phi_0$ de la diode correspondante. La charge mobile en forte inversion vaut :
 \begin{flalign*}
-Q_c(y) &= Q_T(y) - Q_D(y)\\
-&= - C_{ox}(V_G - V_c(y) + 2\phi_{FP} - V_{FB}) - \underbrace{(Q_D(2\phi_{FP}) - \delta C_{ox} V_c(y))}_\text{Taylor de $Q_D(\psi)$}\\
-&= - C_{ox}\left[V_G - \left(V_{FB} - 2\phi_{FP} - \frac{Q_D(2\phi_{FP})}{C_{ox}}\right) - (1 + \delta) V_c(y)\right]\\
-\Rightarrow Q_c(V_c) &= - C_{ox} (V_G - V_{T0} - \lambda V_c)
+Q_C(y) &= Q_T(y) - Q_D(y)\\
+&= - C_{ox}(V_G - V_C(y) + 2\phi_{FP} - V_{FB}) - \underbrace{(Q_D(-2\phi_{FP}) - \delta C_{ox} V_C(y))}_\text{Taylor de $Q_D(\psi)$}\\
+&= - C_{ox}\left[V_G - \left(V_{FB} - 2\phi_{FP} - \frac{Q_D(-2\phi_{FP})}{C_{ox}}\right) - (1 + \delta) V_C(y)\right]\\
+\Rightarrow Q_C(V_C) &= - C_{ox} (V_G - V_{T0} - \lambda V_C)
 \end{flalign*}
 
 $V_{T0}$ est la tension de seuil, la tension qui produira l'inversion à l'équilibre (dans l'ordre de $0.5\: V$ à $0.9\:V$)
@@ -2462,36 +2462,36 @@ Le facteur $\lambda = 1 + \delta$ traduit de l'effet de la polarisation par rapp
 
 L'expression du courant selon l'axe $y$ s'écrit :
 $$J_{ny}(x,y) = q\mu_n \left[-n(x,y)\frac{d\psi(x,y)}{dy} + \phi_T \frac{dn(x,y)}{dy}\right]$$
-$$n(x,y) = n_{B0}e^{\frac{\psi(x,y) - V_c(x,y)}{\phi_T}} \qquad ; \qquad \frac{dn(x,y)}{dy} = \frac{1}{\phi_T}n(x,y)\left[\frac{d\psi(x,y)}{dy} - \frac{dV_c(x,y)}{dy}\right]$$
-$$\Rightarrow J_{ny}(x,y) = -q\mu_n\left[n(x,y)\frac{dV_c(x,y)}{dy}\right]$$
+$$n(x,y) = n_{B0}e^{\frac{\psi(x,y) - V_C(x,y)}{\phi_T}} \qquad ; \qquad \frac{dn(x,y)}{dy} = \frac{1}{\phi_T}n(x,y)\left[\frac{d\psi(x,y)}{dy} - \frac{dV_C(x,y)}{dy}\right]$$
+$$\Rightarrow J_{ny}(x,y) = -q\mu_n\left[n(x,y)\frac{dV_C(x,y)}{dy}\right]$$
 Avec un raisonnement similaire, on trouve le courant selon l'axe $x$ :
-$$J_{nx}(x,y) = q\mu_n\left[-n(x,y)\frac{dV(x,y)}{dx} + \phi_T \frac{dn(x,y)}{dx}\right] = -q\mu_n\left[n(x,y)\frac{dV_c(x,y)}{dx}\right]$$
+$$J_{nx}(x,y) = q\mu_n\left[-n(x,y)\frac{dV(x,y)}{dx} + \phi_T \frac{dn(x,y)}{dx}\right] = -q\mu_n\left[n(x,y)\frac{dV_C(x,y)}{dx}\right]$$
 
-Ce courant est nul car la diode est bloquée, on a donc $\frac{V_c(x,y)}{dx} = 0 \Rightarrow V_c(x,y) = V_c(y)$
-$$\Rightarrow J_{ny}(x,y) = -q\mu_n \left[n(x,y)\frac{dV_c(y)}{dy}\right]$$
+Ce courant est nul car la diode est bloquée, on a donc $\frac{V_C(x,y)}{dx} = 0 \Rightarrow V_C(x,y) = V_C(y)$
+$$\Rightarrow J_{ny}(x,y) = -q\mu_n \left[n(x,y)\frac{dV_C(y)}{dy}\right]$$
 
-On suppose que, en tout endroit $y$ du canal, tous les porteurs $Q_c(y)$ se déplacent à la même vitesse. On sait également que le courant est forcément cosntant le long du canal.
+On suppose que, en tout endroit $y$ du canal, tous les porteurs $Q_C(y)$ se déplacent à la même vitesse. On sait également que le courant est forcément constant le long du canal.
 
-$$I_D = W\int_0^{x_c} J_{ny}(x,y)\: dx = W\mu_n\left(\int_0^{x_c} - qn(x,y)\: dx\right) \frac{dV_c(y)}{dy}$$
+$$I_D = W\int_0^{x_c} J_{ny}(x,y)\: dx = W\mu_n\left(\int_0^{x_c} - qn(x,y)\: dx\right) \frac{dV_C(y)}{dy}$$
 
-L'intégrale correspond à la charge mobile dans le canal, on l'approxime par $Q_c(V_c)$ :
-$$I_D = W \mu_n Q_c(V_c)\frac{dV_c(y)}{dy}$$
+L'intégrale correspond à la charge mobile dans le canal, on l'approxime par $Q_C(V_C)$ :
+$$I_D = W \mu_n Q_C(V_C)\frac{dV_C(y)}{dy}$$
 
 On intègre le courant tout au long du canal
-$$\int_0^L I_D\: dy = W \mu_n \int_0^L Q_c(V_c)\: dV_c(y) \quad \Rightarrow \quad I_D\int_0^L \: dy = I_D L = W \mu_n\int_{V_S}^{V_D} Q_c(V_c)\: dV_c$$
-$$\Rightarrow \boxed{I_D = \mu_n \frac{W}{L} \int_{V_S}^{V_D}Q_c(V_c)\: dV_c}$$
+$$\int_0^L I_D\: dy = W \mu_n \int_0^L Q_C(V_C)\: dV_C(y) \quad \Rightarrow \quad I_D\int_0^L \: dy = I_D L = W \mu_n\int_{V_S}^{V_D} Q_C(V_C)\: dV_C$$
+$$\Rightarrow \boxed{I_D = \mu_n \frac{W}{L} \int_{V_S}^{V_D}Q_C(V_C)\: dV_C}$$
 
 \medskip
 
 \textbf{Non saturé} :
 
 On garde la condition de forte inversion tout au long du canal et l'approximation linéaire de la charge :
-$$Q_c(V_c) = -C_{ox}(V_G - V_{T0} - \lambda V_c)$$
+$$Q_C(V_C) = -C_{ox}(V_G - V_{T0} - \lambda V_C)$$
 
 \begin{center} \includegraphics[scale=0.3]{images/mos-non-sature-diagramme.png} \end{center}
 
 On peut tout exprimer en fonction de la tension de seuil locale :
-$$V_T = V_{T0} + \lambda V_c$$
+$$V_T = V_{T0} + \lambda V_C$$
 On définit $V_{TS} = V_{T0} + \lambda V_S$ et $V_{TD} = V_{T0} + \lambda V_D$
 
 \begin{itemize}
@@ -2500,7 +2500,7 @@ On définit $V_{TS} = V_{T0} + \lambda V_S$ et $V_{TD} = V_{T0} + \lambda V_D$
 \end{itemize}
 
 L'expression générale du courant est :
-$$I_D = \mu_n C_{ox} \frac{W}{L} \int_{V_S}^{V_D} [V_G - V_T(V_c)] \: dV_c$$
+$$I_D = \mu_n C_{ox} \frac{W}{L} \int_{V_S}^{V_D} [V_G - V_T(V_C)] \: dV_C$$
 $$\boxed{I_D = \beta \frac{W}{L}\left[(V_G - V_{TS}) + (V_G - V_{TD})\right]\left[V_D - V_S\right]}$$
 
 \medskip
